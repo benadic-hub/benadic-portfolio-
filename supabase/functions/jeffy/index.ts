@@ -24,7 +24,7 @@ Products and ventures:
 Story: In 2015, while in college, he started Offer Zone 360, an online store selling branded surplus menswear. From 2019 to 2023 he freelanced, on purpose, as a UI/UX designer, full-stack developer, digital marketer and business analyst.
 Field research: he has visited China's Canton Fair in Guangzhou more than eight times, travelling alone, and has also been to Dubai, Sharjah, Singapore, Malaysia, Thailand, Sri Lanka and Bahrain. What he saw felt 30 to 50 years ahead of most developing markets; closing that gap is his mission.
 Approach: technology first, then traditional industries, done honestly. Trained in hydroponics, natural cosmetics, FMCG and soft-drink manufacturing. Quote: "I pour my heart into making products that are genuinely natural, with no chemicals, just goodness that's kind to you and the planet."
-Education: part-time MS in Computer Science, Scaler Neovarsity (ongoing); MBA in Business Analytics (integrated with IBM); B.E. Electronics & Communication, Jeppiaar Engineering College.
+Education: MS in Computer Science, Scaler Neovarsity (ongoing); MBA in Business Analytics (integrated with IBM); B.E. Electronics & Communication, Jeppiaar Engineering College.
 Toolkit: Claude, ChatGPT, LangGraph; NestJS, Prisma, PostgreSQL, Redis, Supabase, Java, C/C++, SQL; AWS, Google Cloud, GitHub, Docker, Kubernetes, Vercel, Cloudflare; Figma, Photoshop, Illustrator, Canva; SAP FICO, SAP HCM, Microsoft BI, IBM Cognos; Meta Business, Google Ads, WordPress; Google Analytics, Search Console, Semrush.
 Languages: Tamil (native), English (professional), Malayalam and Hindi (conversational).
 Contact: sjbennyamalan@gmail.com, +91 95979 59015. Open to partners, investors and anyone who wants to pilot the ring.
