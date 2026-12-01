@@ -32,8 +32,8 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .mast span{display:block;flex:none;min-width:max-content;font:900 30cqw/.8 "Bodoni Moda",Georgia,serif;letter-spacing:-.005em;transform:scaleX(.62);transform-origin:50% 0;white-space:nowrap}
 .who{position:absolute;left:-6cqw;top:-3cqw;width:150cqw;max-width:none;z-index:2;will-change:transform}
 .fade{position:absolute;left:0;right:0;bottom:0;height:36%;z-index:2;background:linear-gradient(to top,#E6E0D7 0%,#E6E0D7 40%,rgba(230,224,215,0) 100%);pointer-events:none}
-.lines{position:absolute;left:5cqw;top:31cqw;width:25cqw;z-index:3;display:flex;flex-direction:column;gap:3.2cqw}
-.cl b{display:block;font:900 7cqw/.9 "Bodoni Moda",Georgia,serif;color:var(--red);letter-spacing:-.01em}
+.lines{position:absolute;left:5cqw;top:31cqw;width:25cqw;z-index:3;display:flex;flex-direction:column;gap:2.6cqw}
+.cl b{display:block;font:900 6cqw/.9 "Bodoni Moda",Georgia,serif;color:var(--red);letter-spacing:-.01em}
 .cl span{display:block;margin-top:.9cqw;font:600 max(13px,2.1cqw)/1.25 Inter,sans-serif;color:var(--ink)}
 .head{position:absolute;left:5cqw;bottom:5cqw;width:68cqw;z-index:3}
 .head small{display:block;font:700 max(12px,1.8cqw)/1 Inter,sans-serif;letter-spacing:.1em;color:var(--red);text-transform:uppercase}
@@ -107,10 +107,21 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .stage img{position:absolute;inset:0;margin:auto;height:56%;width:auto;max-width:72%;object-fit:contain;transform-origin:50% 60%;will-change:transform;filter:drop-shadow(0 18px 18px rgba(0,0,0,.12))}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4%)}}
 @keyframes shade{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.82);opacity:.6}}
-.prod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px;border-top:1px solid var(--ink)}
+.prod{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:56px;border-top:1px solid var(--ink)}
 .prod>article{padding:28px 28px 8px 0;display:flex;flex-direction:column;gap:10px}
 .prod>article+article{padding-left:28px;border-left:1px solid var(--line)}
-.prod h3{font-size:30px;color:var(--ink)}
+.prod summary{display:flex;flex-direction:column;gap:10px}
+.ptx{display:flex;flex-direction:column;gap:6px}
+.pn{font:700 28px/1.05 "Bodoni Moda",Georgia,serif;color:var(--ink)}
+.prod details>p{margin-top:12px}
+.pchip{width:52px;height:52px;border-radius:15px;flex:none}
+.pchip svg{width:26px;height:26px;filter:none;transform:none}
+details.fold>summary{list-style:none;pointer-events:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold.lbl>summary{display:none}
+.plus{display:none}
+.ffsum{display:none}
+.toc,.pager{display:none}
 .prod p{color:var(--mut);font-size:16px}
 .fact{padding:clamp(64px,8vw,112px) 0}
 .fact .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:start}
@@ -171,6 +182,64 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
 }
 @media(max-width:860px){.feat,.photo .wrap,.fact .wrap,.flag{grid-template-columns:minmax(0,1fr)}.prod{grid-template-columns:minmax(0,1fr)}.prod>article,.prod>article+article{padding:22px 0;border-left:0;border-bottom:1px solid var(--line)}.stage{max-width:360px;margin-block:8px 16px}.cutout img{max-height:520px}}
 @media(max-width:600px){.pill3 div,.pill3 div+div{padding:14px 0;border-left:0}.pill3 div+div{border-top:1px solid var(--line)}.desk{padding:0;min-height:auto}.cover{width:100%;box-shadow:none}.scrollcue{display:none}.roles,.pill3{grid-template-columns:minmax(0,1fr)}.ff div{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+@media(min-width:1000px){
+.desk{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch;padding:0;background:var(--paper);perspective:none;min-height:100svh}
+.cover{width:min(calc(100svh * .8),56vw);align-self:start;position:sticky;top:0;box-shadow:18px 0 40px -20px rgba(40,20,10,.45);transform:none!important}
+.scrollcue{display:none}
+.toc{display:flex;flex-direction:column;justify-content:center;min-height:100svh;padding:clamp(20px,4vh,64px) clamp(32px,5vw,88px);border-left:1px solid var(--line);background:linear-gradient(90deg,#E9E2D6 0,var(--paper) 34px)}
+.tochead{display:flex;justify-content:space-between;font:700 13px Inter,sans-serif;letter-spacing:.08em;color:var(--m);border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:clamp(14px,3vh,40px)}
+.toc h2{font-size:clamp(38px,6vh,68px);font-weight:800;margin-top:4px}
+.toclist{list-style:none;margin:clamp(12px,2.6vh,36px) 0 0;padding:0;border-top:1px solid var(--line)}
+.toclist a{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:16px;align-items:baseline;padding:clamp(6px,1.25vh,15px) 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.toclist a:hover b{color:var(--m)}
+.pg{font:800 clamp(26px,4vh,40px)/1 "Bodoni Moda",Georgia,serif;color:var(--m)}
+.tt b{display:block;font:700 clamp(19px,1.5vw,23px)/1.2 "Bodoni Moda",Georgia,serif;transition:color .2s}
+.tt span{display:block;margin-top:3px;font-size:15px;color:var(--mut)}
+.tocfoot{margin-top:clamp(12px,2.4vh,32px);font-size:14px;color:var(--mut)}
+.tocfoot a{color:var(--m)}
+.contents{display:none}
+}
+@media(min-width:601px) and (max-width:999px){.desk{background:var(--paper)}.cover{box-shadow:0 20px 50px -20px rgba(40,20,10,.45);transform:none!important}.scrollcue{color:var(--mut)}}
+@media(max-width:600px){
+.chapters{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;outline:none}
+.chapters::-webkit-scrollbar{display:none}
+.chapters>section{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;min-height:calc(100svh - 120px);display:flex;flex-direction:column;justify-content:center;border-bottom:0;padding-bottom:84px}
+.chapters>section.feat{display:grid;align-content:center}
+.chapters .opener h2{font-size:44px}
+.chapters .photo .wrap{padding-block:28px}
+.chapters .photo figure img{aspect-ratio:4/3;max-height:34svh}
+.chapters .photo h3{font-size:30px}
+.chapters .big{margin-top:16px;padding-top:14px}
+.chapters .big b{font-size:36px}
+.chapters .roles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.chapters .roles div{padding:14px}
+.pager{display:flex;position:sticky;bottom:14px;z-index:8;width:max-content;margin:-70px auto 18px;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(20,20,20,.88);backdrop-filter:blur(8px);color:var(--cream)}
+.pbtn{width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}
+.pbtn svg{width:20px;height:20px}
+.pbtn:disabled{opacity:.35}
+.pbtn:focus-visible{outline:2px solid var(--gold)}
+.dots{display:flex;gap:2px}
+.dots button{width:22px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+.dots button::after{content:"";width:8px;height:8px;border-radius:50%;background:rgba(244,235,221,.35);transition:width .25s,background .25s}
+.dots button[aria-current="true"]::after{width:20px;border-radius:4px;background:var(--gold)}
+details.fold>summary{pointer-events:auto;cursor:pointer}
+details.fold.lbl>summary{display:flex;align-items:center;justify-content:space-between;min-height:52px;margin-top:20px;padding:0 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:600 16px Inter,sans-serif;color:var(--m)}
+.plus{display:block;position:relative;width:16px;height:16px;flex:none}
+.plus::before,.plus::after{content:"";position:absolute;left:0;top:7px;width:16px;height:2px;background:currentColor;transition:transform .25s}
+.plus::after{transform:rotate(90deg)}
+details[open]>summary .plus::after{transform:rotate(0)}
+.prod{grid-template-columns:minmax(0,1fr)}
+.prod>article,.prod>article+article{display:block;padding:0;border-left:0;border-bottom:1px solid var(--line)}
+.prod summary{flex-direction:row;align-items:center;gap:14px;min-height:72px;padding:10px 0;color:var(--m)}
+.prod .ptx{flex:1;gap:2px}
+.pn{font-size:22px}
+.prod details>p{margin:0 0 18px 66px}
+.ffsum{display:block;margin-top:12px;color:var(--mut)}
+.fact .ff{margin-top:8px}
+.cutout img{max-height:400px}
+}
+@media(max-width:600px) and (max-height:720px){.cl b{font-size:7cqw}.lines{gap:2.4cqw}}
 @media(prefers-reduced-motion:reduce){.float,.shadow{animation:none}.lrow{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.ltrack{animation:none}.ltrack [aria-hidden]{display:none}html{scroll-behavior:auto}.in *{animation:none!important}.js .rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
@@ -269,15 +338,23 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
 <img class="who" id="who" src="img/cut.webp" alt="">
 <div class="fade"></div>
 <div class="lines">
-<div class="cl"><b>8+</b><span>Trips to China's Canton Fair</span></div>
-<div class="cl"><b>Ring</b><span>Pay, share and stay safe with one tap</span></div>
-<div class="cl"><b>AI</b><span>An agent team that runs an agency</span></div>
-<div class="cl"><b>Home</b><span>Jeff AI, the house that thinks</span></div>
+<div class="cl"><b>8+</b><span>Trips to the Canton Fair</span></div>
+<div class="cl"><b>Ring</b><span>Pay, share, stay safe</span></div>
+<div class="cl"><b>AI</b><span>An agent-run agency</span></div>
+<div class="cl"><b>Home</b><span>The house that thinks</span></div>
+<div class="cl"><b>PLANeT</b><span>Plant the planet</span></div>
 </div>
 <div class="head"><small>S J Benadic Amalan</small><h1>Made in Madurai. Built for the world.</h1></div>
 <div class="code" aria-hidden="true"><div class="bars" id="bars"></div><span>CR-2026-12</span></div>
 </div>
 <div class="scrollcue">Scroll to open the issue</div>
+<aside class="toc" aria-label="In this issue">
+<div class="tochead"><span>BENADIC</span><span>December 2026</span></div>
+<p class="kicker">Contents</p>
+<h2>In this issue</h2>
+<ol class="toclist"><li><a href="#story"><span class="pg">6</span><span class="tt"><b>The cover story</b><span>From a college side hustle to five ventures in Madurai.</span></span></a></li><li><a href="#fair"><span class="pg">12</span><span class="tt"><b>Field research</b><span>Eight-plus trips to the Canton Fair, and the gap he saw there.</span></span></a></li><li><a href="#approach"><span class="pg">18</span><span class="tt"><b>The approach</b><span>Technology first, then traditional industries, done honestly.</span></span></a></li><li><a href="#products"><span class="pg">22</span><span class="tt"><b>The product line</b><span>CossmicRings, One Link, AgentOS, Jeff AI Home Chief and PLANeT.</span></span></a></li><li><a href="#fact"><span class="pg">30</span><span class="tt"><b>Fact file</b><span>Work, education and the languages he speaks.</span></span></a></li><li><a href="#toolkit"><span class="pg">34</span><span class="tt"><b>The toolkit</b><span>Seven groups of platforms behind the work.</span></span></a></li><li><a href="#contact"><span class="pg">40</span><span class="tt"><b>Back page</b><span>Partner, invest or pilot the ring.</span></span></a></li></ol>
+<p class="tocfoot">The Founder Issue · S J Benadic Amalan, Madurai · <a href="#story">Start reading</a></p>
+</aside>
 </header>
 
 <nav class="contents" aria-label="In this issue">
@@ -285,10 +362,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
 </nav>
 
 <main>
+<div class="chapters" id="chapters" tabindex="0" aria-label="The cover story, swipe for the next page">
 <section class="wrap opener" id="story">
 <p class="kicker rv">Cover story</p>
 <h2 class="rv">The man who wants to close the gap.</h2>
-<p class="deck rv">From a college e-commerce side hustle to an NFC ring, an AI-run agency and a home that thinks for itself, S J Benadic Amalan is building the technology he wished India already had.</p>
+<p class="deck rv">From a college e-commerce side hustle to an NFC ring, an AI-run agency, a home that thinks for itself and a farm-tech division, S J Benadic Amalan is building the technology he wished India already had.</p>
 </section>
 
 <section class="wrap feat">
@@ -310,7 +388,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
 </div>
 </div>
 </section>
-</main>
 
 <section class="photo" id="fair">
 <div class="wrap">
@@ -326,22 +403,31 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
 </div>
 </section>
 
-<section class="wrap feat">
-<div class="rv"><p class="yr">The approach</p><h3>Technology first. Then everything else, done honestly.</h3><p class="body" style="margin-top:18px">Mastering technology gives him a way into traditional industries. He has trained across hydroponics, natural cosmetics, FMCG and soft-drink manufacturing, with one rule for all of them: be clear about what goes in.</p><div class="tags"><span>Hydroponics</span><span>Natural cosmetics</span><span>FMCG</span><span>Cool drinks</span></div></div>
+<section class="wrap feat" id="approach">
+<div class="rv"><p class="yr">The approach</p><h3>Technology first. Then everything else, done honestly.</h3><p class="body" style="margin-top:18px">Mastering technology gives him a way into traditional industries. He has trained across hydroponics, natural cosmetics, FMCG and soft-drink manufacturing, with one rule for all of them: be clear about what goes in. The hydroponics work became PLANeT, his farm-tech division.</p><div class="tags"><span>Hydroponics</span><span>Natural cosmetics</span><span>FMCG</span><span>Cool drinks</span></div></div>
 <blockquote class="pull rv" style="margin:0">"I pour my heart into making products that are genuinely natural, with no chemicals, just goodness that's kind to you and the planet."<cite>S J Benadic Amalan</cite></blockquote>
 </section>
+</div>
+<div class="pager" id="pager" aria-label="Story pages">
+<button type="button" class="pbtn" id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="dots" id="dots"></div>
+<button type="button" class="pbtn" id="next" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+</main>
 
 <section class="line" id="products">
 <div class="wrap">
 <p class="kicker rv">The product line</p>
-<h2 class="rv">Four products. One small team in Madurai.</h2>
-<p class="deck rv">Two brands, CossmicRings and Upbrando, under one IT startup: CossmicRings Solution Pvt. Ltd. Bootstrapped, local-first and built in-house, across NFC, AI and IoT.</p>
+<h2 class="rv">Five ventures. One small team in Madurai.</h2>
+<p class="deck rv">Three brands, CossmicRings, Upbrando and PLANeT, under one company: CossmicRings Solution Pvt. Ltd. Bootstrapped and built in-house, across NFC, AI, IoT and farm tech.</p>
 <article class="flag">
 <div class="rv">
 <p class="k">Flagship</p>
 <h3>CossmicRings</h3>
+<details class="fold lbl" open><summary>RingPay, profile and Health &amp; SOS<span class="plus" aria-hidden="true"></span></summary>
 <p class="fl">One NFC ring for paying, sharing who you are and carrying your health record in an emergency. Designed around RBI contactless rules, Aadhaar eKYC and the DPDP Act.</p>
 <div class="pill3"><div><b>RingPay</b><span>Tap-to-pay with tokenised RuPay</span></div><div><b>Digital profile</b><span>Share identity with a tap</span></div><div><b>Health &amp; SOS</b><span>ABHA card with emergency masking</span></div></div>
+</details>
 </div>
 <div class="stage rv" id="ringbox">
 <svg class="waves" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="#6E0F1C" stroke-width="1.2"><circle cx="200" cy="200" r="70" opacity=".22"/><circle cx="200" cy="200" r="105" opacity=".16"/><circle cx="200" cy="200" r="140" opacity=".11"/><circle cx="200" cy="200" r="175" opacity=".07"/></g><g fill="none" stroke="#6E0F1C" stroke-width="2.2" stroke-linecap="round" opacity=".28"><path d="M300 120a40 40 0 0 1 0 56"/><path d="M318 104a64 64 0 0 1 0 88"/><path d="M336 88a88 88 0 0 1 0 120"/></g></svg>
@@ -350,9 +436,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
 </div>
 </article>
 <div class="prod">
-<article class="rv"><p class="k">Identity</p><h3>One Link</h3><p>Professional and personal profiles in one place, launching for India and the diaspora.</p></article>
-<article class="rv"><p class="k">Brand · Upbrando</p><h3>Upbrando AgentOS</h3><p>A creative agency run by AI agents, from a CEO, COO and CTO agent down to specialists.</p></article>
-<article class="rv"><p class="k">Smart home</p><h3>Jeff AI Home Chief</h3><p>Cossmic Home OS, a local-first home brain on its own server, piloting in the Madurai office.</p></article>
+<article class="rv"><details class="fold phead" open><summary><span class="chip pchip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#6E0F1C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></span><span class="ptx"><span class="k">Identity</span><span class="pn">One Link</span></span><span class="plus" aria-hidden="true"></span></summary><p>Professional and personal profiles in one place, launching for India and the diaspora.</p></details></article>
+<article class="rv"><details class="fold phead" open><summary><span class="chip pchip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#6E0F1C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M11 7.2 6.2 15.8M13 7.2l4.8 8.6M7.4 18h9.2"/></svg></span><span class="ptx"><span class="k">Brand · Upbrando</span><span class="pn">Upbrando AgentOS</span></span><span class="plus" aria-hidden="true"></span></summary><p>A creative agency run by AI agents, from a CEO, COO and CTO agent down to specialists.</p></details></article>
+<article class="rv"><details class="fold phead" open><summary><span class="chip pchip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#6E0F1C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5v-5h4v5"/></svg></span><span class="ptx"><span class="k">Smart home</span><span class="pn">Jeff AI Home Chief</span></span><span class="plus" aria-hidden="true"></span></summary><p>Cossmic Home OS, a local-first home brain on its own server, piloting in the Madurai office.</p></details></article>
+<article class="rv"><details class="fold phead" open><summary><span class="chip pchip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/></svg></span><span class="ptx"><span class="k">Brand · Farm tech</span><span class="pn">PLANeT</span></span><span class="plus" aria-hidden="true"></span></summary><p>His hydroponics and farm-tech division, bringing technology to how food is grown. Motto: “Plant the planet.”</p></details></article>
 </div>
 </div>
 </section>
@@ -363,14 +450,17 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
 <div class="rv">
 <p class="kicker">Fact file</p>
 <h2>S J Benadic Amalan</h2>
+<p class="ffsum">Founder of CossmicRings Solution Pvt. Ltd., with the brands Upbrando and PLANeT. Based in Madurai.</p>
+<details class="fold lbl" open><summary>Full fact file<span class="plus" aria-hidden="true"></span></summary>
 <dl class="ff">
-<div><dt>Work</dt><dd>Founder of CossmicRings Solution Pvt. Ltd., an IT startup, and the brand Upbrando</dd></div>
+<div><dt>Work</dt><dd>Founder of CossmicRings Solution Pvt. Ltd., an IT startup, with the brands Upbrando and PLANeT</dd></div>
 <div><dt>Based in</dt><dd>Madurai, Tamil Nadu, India</dd></div>
 <div><dt>Studying</dt><dd>MS in Computer Science, Scaler Neovarsity (part-time)</dd></div>
 <div><dt>Education</dt><dd>MBA in Business Analytics, integrated with IBM. B.E. Electronics &amp; Communication, Jeppiaar Engineering College</dd></div>
 <div><dt>Practices</dt><dd>UI/UX design, full-stack development, AI agents, business analytics, SEO and SEM, content strategy</dd></div>
 <div><dt>Languages</dt><dd>Tamil (native), English (professional), Malayalam and Hindi (conversational)</dd></div>
 </dl>
+</details>
 </div>
 </div>
 </section>
@@ -411,6 +501,20 @@ document.querySelectorAll('.chip img').forEach(im => { const ok = () => im.paren
 document.querySelectorAll('.tool').forEach(t => { const c = t.querySelector('.chip'); if (reduce || !c) return;
   t.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = 'translateY(-6px) rotateX(' + (-y * 26) + 'deg) rotateY(' + (x * 26) + 'deg)'; });
   t.addEventListener('pointerleave', () => { c.style.transform = ''; }); });
+const mqPhone = matchMedia('(max-width: 600px)');
+const setFold = () => document.querySelectorAll('details.fold').forEach(d => { d.open = !mqPhone.matches; });
+setFold(); mqPhone.addEventListener('change', setFold);
+const chs = document.getElementById('chapters'), dotsEl = document.getElementById('dots'), prevB = document.getElementById('prev'), nextB = document.getElementById('next');
+const slides = [...chs.children];
+dotsEl.innerHTML = slides.map((_, i) => '<button type="button" aria-label="Page ' + (i + 1) + ' of ' + slides.length + '"></button>').join('');
+const dotBtns = [...dotsEl.children];
+const cur = () => Math.round(chs.scrollLeft / Math.max(1, chs.clientWidth));
+const go = i => { i = Math.max(0, Math.min(slides.length - 1, i)); chs.scrollTo({ left: i * chs.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); };
+const sync = () => { const i = cur(); dotBtns.forEach((b, k) => b.setAttribute('aria-current', k === i ? 'true' : 'false')); prevB.disabled = i === 0; nextB.disabled = i === slides.length - 1; };
+dotBtns.forEach((b, k) => b.addEventListener('click', () => go(k)));
+prevB.addEventListener('click', () => go(cur() - 1)); nextB.addEventListener('click', () => go(cur() + 1));
+chs.addEventListener('keydown', e => { if (!mqPhone.matches) return; if (e.key === 'ArrowRight') { e.preventDefault(); go(cur() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur() - 1); } });
+chs.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true }); sync();
 // barcode
 let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 document.getElementById('bars').innerHTML = Array.from({length: 26}, () => '<s style="width:' + (0.15 + rnd() * 0.45).toFixed(2) + 'cqw"></s>').join('');
@@ -431,7 +535,6 @@ const onScroll = () => {
   ticking = false;
   if (reduce) return;
   const y = scrollY, vh = innerHeight, p = Math.min(1, y / vh);
-  if (innerWidth > 600) cover.style.transform = 'translateY(' + (p * 40) + 'px) scale(' + (1 - p * .12) + ') rotateX(' + (p * 10) + 'deg)';
   who.style.transform = 'translateY(' + (-p * 6) + '%) scale(' + (1 + p * .05) + ')';
   mast.style.transform = 'translateY(' + (p * 3) + 'cqw)';
   const r = fairimg.getBoundingClientRect();
