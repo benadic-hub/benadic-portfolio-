@@ -260,7 +260,43 @@ html.book .bookbar{display:flex}
 .bookbar .pno{min-width:64px;text-align:center;font:600 14px Inter,sans-serif;font-variant-numeric:tabular-nums}
 @keyframes peek{0%,100%{transform:perspective(1800px) rotateY(0)}45%{transform:perspective(1800px) rotateY(-22deg)}}
 html.book .bpage.peek{animation:peek 1.3s ease-in-out 1}
-@media(prefers-reduced-motion:reduce){html.book .bpage.peek{animation:none}.float,.shadow{animation:none}.lrow{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.ltrack{animation:none}.ltrack [aria-hidden]{display:none}html{scroll-behavior:auto}.in *{animation:none!important}.js .rv{opacity:1;transform:none;transition:none}}
+
+.jfab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:900;width:62px;height:62px;border-radius:50%;border:0;background:var(--m);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 28px -8px rgba(110,15,28,.55),0 2px 6px rgba(0,0,0,.2);transition:transform .2s}
+.jfab:hover{transform:translateY(-2px) scale(1.04)}
+.jfab:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.jfab svg{width:30px;height:30px}
+.jfab .jlbl{position:absolute;right:72px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--ink);color:var(--cream);font:600 13px Inter,sans-serif;padding:7px 12px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}
+.jfab:hover .jlbl,.jfab.hint .jlbl{opacity:1}
+.jfab::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--m);opacity:0;animation:jping 2.6s ease-out 1.5s 3}
+@keyframes jping{0%{transform:scale(.85);opacity:.6}100%{transform:scale(1.35);opacity:0}}
+.jpanel{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:94px;z-index:901;width:min(390px,calc(100vw - 32px));height:min(580px,calc(100svh - 130px));display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 70px -20px rgba(30,10,5,.45);overflow:hidden;transform-origin:100% 100%;transition:transform .25s cubic-bezier(.2,.7,.2,1),opacity .2s}
+.jpanel[hidden]{display:flex;opacity:0;transform:scale(.92) translateY(10px);pointer-events:none;visibility:hidden}
+.jhead{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 18px;background:var(--ink);color:var(--cream)}
+.jav{width:38px;height:38px;border-radius:50%;background:var(--m);display:grid;place-items:center;flex:none}
+.jav svg{width:22px;height:22px}
+.jhead b{display:block;font:700 18px/1.1 "Bodoni Moda",Georgia,serif}
+.jhead small{display:block;font-size:13px;color:#B9A99A;margin-top:2px}
+.jx{margin-left:auto;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}
+.jx svg{width:20px;height:20px}
+.jlog{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.jmsg{max-width:86%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.jmsg.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px}
+.jmsg.me{align-self:flex-end;background:var(--m);color:#fff;border-bottom-right-radius:6px}
+.jmsg.typing{color:var(--mut)}
+.jsug{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+.jsug[hidden]{display:none}
+.jsug button{min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--m);background:transparent;color:var(--m);font:600 13px Inter,sans-serif;cursor:pointer}
+.jsug button:hover{background:var(--m);color:#fff}
+.jform{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff}
+.jform input{flex:1;min-width:0;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font:16px Inter,sans-serif;background:var(--paper);color:var(--ink)}
+.jform input:focus{outline:2px solid var(--m);outline-offset:0;border-color:transparent}
+.jform button{width:46px;height:46px;border:0;border-radius:50%;background:var(--m);color:#fff;display:grid;place-items:center;cursor:pointer}
+.jform button:disabled{opacity:.4}
+.jform svg{width:20px;height:20px}
+.jnote{padding:0 16px 10px;font-size:12.5px;color:var(--mut);background:#fff}
+html.book .jfab{bottom:max(14px,env(safe-area-inset-bottom));right:12px;width:54px;height:54px}
+@media(max-width:600px){.jpanel{right:8px;left:8px;width:auto;bottom:80px;height:min(78svh,620px)}.jfab .jlbl{display:none}}
+@media(prefers-reduced-motion:reduce){.jfab::after{animation:none}.jpanel{transition:none}html.book .bpage.peek{animation:none}.float,.shadow{animation:none}.lrow{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.ltrack{animation:none}.ltrack [aria-hidden]{display:none}html{scroll-behavior:auto}.in *{animation:none!important}.js .rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -504,6 +540,16 @@ html.book .bpage.peek{animation:peek 1.3s ease-in-out 1}
 <span class="pno" id="pno" aria-live="polite"></span>
 <button type="button" id="bnext" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
+<div id="jeffy">
+<button type="button" class="jfab" id="jfab" aria-label="Ask Jeffy AI about Benadic" aria-expanded="false" aria-controls="jpanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg><span class="jlbl">Ask Jeffy AI</span></button>
+<section class="jpanel" id="jpanel" role="dialog" aria-label="Jeffy AI chat" hidden>
+<div class="jhead"><span class="jav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg></span><div><b>Jeffy AI</b><small>Ask me anything about Benadic</small></div><button type="button" class="jx" id="jx" aria-label="Close chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+<div class="jlog" id="jlog" aria-live="polite"></div>
+<div class="jsug" id="jsug"><button type="button">What is CossmicRings?</button><button type="button">What is PLANeT?</button><button type="button">Tell me about the Canton Fair trips</button><button type="button">How can I contact him?</button></div>
+<form class="jform" id="jform" autocomplete="off"><input id="jin" type="text" maxlength="400" placeholder="Ask about Benadic..." aria-label="Your question"><button type="submit" id="jsend" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+<p class="jnote">Jeffy only knows what's on this page. For anything else, email sjbennyamalan@gmail.com.</p>
+</section>
+</div>
 <script>
 {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -545,7 +591,7 @@ const turn = (dir, from) => {
 };
 const revert = (p, a) => { busy = true; p.style.transition = 'transform .35s ease'; setA(p, a); setTimeout(() => { busy = false; layout(); }, 360); };
 let sx = 0, sy = 0, st = 0, mode = null, moved = false, dragP = null;
-const down = e => { if (!bookOn || busy || e.button > 0) return; sx = e.clientX; sy = e.clientY; st = performance.now(); mode = null; moved = false; dragP = null; };
+const down = e => { if (!bookOn || busy || e.button > 0 || e.target.closest('#jeffy')) return; sx = e.clientX; sy = e.clientY; st = performance.now(); mode = null; moved = false; dragP = null; };
 const move = e => {
   if (!bookOn || busy || st === 0) return;
   const dx = e.clientX - sx, dy = e.clientY - sy, W = innerWidth;
@@ -572,12 +618,66 @@ addEventListener('pointermove', move, { passive: true });
 addEventListener('pointerup', up); addEventListener('pointercancel', up);
 addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
 bprev.addEventListener('click', () => turn(-1)); bnext.addEventListener('click', () => turn(1));
-addEventListener('keydown', e => { if (!bookOn) return; if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1); });
+addEventListener('keydown', e => { if (!bookOn || e.target.closest('input,textarea,#jeffy')) return; if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1); });
 const enterBook = () => { bookOn = true; root.classList.add('book'); pages.forEach(p => p.classList.add('bpage')); layout();
   if (!reduce && bi === 0) setTimeout(() => { if (bi === 0 && bookOn) { pages[0].classList.add('peek'); setTimeout(() => pages[0].classList.remove('peek'), 1400); } }, 1600); };
 const exitBook = () => { bookOn = false; root.classList.remove('book'); pages.forEach(p => { p.classList.remove('bpage', 'turning', 'peek'); ['transform', 'transition', 'zIndex', 'visibility', 'pointerEvents'].forEach(k => p.style[k] = ''); p.style.removeProperty('--shade'); }); };
 const setBook = () => mqPhone.matches ? enterBook() : exitBook();
 setBook(); mqPhone.addEventListener('change', setBook);
+
+// ---- Jeffy AI ----
+const JEFFY_URL = ''; // Supabase edge function URL; empty = prepared answers only
+const jfab = document.getElementById('jfab'), jpanel = document.getElementById('jpanel'), jlog = document.getElementById('jlog'), jform = document.getElementById('jform'), jin = document.getElementById('jin'), jsend = document.getElementById('jsend'), jsug = document.getElementById('jsug');
+const EMAIL = 'sjbennyamalan@gmail.com';
+const KB = [
+  [/planet|hydropon|farm|agri|plant/i, "PLANeT is Benadic's hydroponics and farm-tech division. The idea is to bring technology into how food is grown, and its motto is \"Plant the planet\"."],
+  [/one ?link|profile app|digital identity/i, "One Link is the digital identity part of CossmicRings: your professional and personal profiles in one place. It's launching for India and the Indian diaspora."],
+  [/agent ?os|upbrando|agency|agents?\b/i, "Upbrando is one of Benadic's brands. Upbrando AgentOS is a creative agency run by a team of AI agents, from a CEO, COO and CTO agent down to specialists."],
+  [/jeff ?ai home|home ?os|smart home|home chief|\bhome\b|house/i, "Jeff AI Home Chief, also called Cossmic Home OS, is a local-first smart home brain that runs on its own server. It's being piloted in the Madurai office."],
+  [/cossmic ?rings?|ring|nfc|ring ?pay|tap/i, "CossmicRings is Benadic's flagship: one NFC ring for paying with a tap (RingPay), sharing who you are (Digital profile) and carrying your ABHA health card for emergencies (Health & SOS). The company is CossmicRings Solution Pvt. Ltd., based in Madurai."],
+  [/canton|china|guangzhou|fair|travel|countr|trip|visit/i, "Benadic has been to China's Canton Fair in Guangzhou more than eight times, travelling alone. He has also visited Dubai, Sharjah, Singapore, Malaysia, Thailand, Sri Lanka and Bahrain. What he saw there felt 30 to 50 years ahead of most developing markets, and closing that gap became his mission."],
+  [/stud|educat|degree|college|mba|\bms\b|master|scaler|engineer/i, "Benadic is doing a part-time MS in Computer Science at Scaler Neovarsity. He also has an MBA in Business Analytics (integrated with IBM) and a B.E. in Electronics and Communication from Jeppiaar Engineering College."],
+  [/skill|tool|stack|tech|platform|code|program|design|figma|cloud|seo/i, "He works across AI agents (Claude, ChatGPT, LangGraph), full-stack (NestJS, Prisma, PostgreSQL, Redis, Supabase, Java, C/C++, SQL), cloud (AWS, Google Cloud, GitHub, Docker, Kubernetes, Vercel, Cloudflare), design (Figma, Photoshop, Illustrator, Canva), SAP and BI tools, and marketing and SEO tools. The Toolkit section shows them all."],
+  [/2015|offer ?zone|first (business|venture)|start(ed)?|story|begin/i, "It started in 2015: while still in college, Benadic launched Offer Zone 360, an online store selling branded surplus menswear. From 2019 to 2023 he freelanced as a UI/UX designer, full-stack developer, digital marketer and business analyst, on purpose, to learn every layer of a digital business."],
+  [/language|tamil|hindi|malayalam|english|speak/i, "He speaks Tamil (native), English (professional), and Malayalam and Hindi (conversational)."],
+  [/where|located|based|madurai|city|live/i, "Benadic is based in Madurai, Tamil Nadu, India."],
+  [/contact|email|mail|phone|call|reach|hire|invest|partner|pilot|meet/i, "You can reach Benadic at " + EMAIL + " or +91 95979 59015. He's open to partners, investors and anyone who wants to pilot the ring."],
+  [/natural|chemical|approach|philosoph|value/i, "His approach is technology first, then traditional industries, done honestly. He has trained in hydroponics, natural cosmetics, FMCG and soft drinks, with one rule: be clear about what goes in."],
+  [/venture|business|compan|brand|product|what (does|do) he (do|build)/i, "Benadic runs CossmicRings Solution Pvt. Ltd., an IT startup in Madurai, with the brands CossmicRings, Upbrando and PLANeT. The products are the CossmicRings NFC ring, One Link, Upbrando AgentOS, Jeff AI Home Chief and PLANeT, his farm-tech division."],
+  [/who|about|benadic|benny|founder|himself/i, "S J Benadic Amalan is a founder from Madurai, India. He runs CossmicRings Solution Pvt. Ltd., an IT startup behind the CossmicRings NFC ring, with the brands Upbrando and PLANeT. Ask me about any of them."],
+  [/^(hi|hello|hey|vanakkam|namaste)\b/i, "Hi! I'm Jeffy. Ask me anything about Benadic: his ventures, his story, the Canton Fair trips or how to reach him."]
+];
+const prepared = q => { for (const [re, a] of KB) if (re.test(q)) return a; return "I don't know that one yet. Email Benadic at " + EMAIL + " and he'll answer it himself."; };
+const LIMIT = 15; let asked = 0, hist = [], jbusy = false;
+try { asked = +sessionStorage.getItem('jeffyAsked') || 0; } catch (e) {}
+const addMsg = (who, text) => { const d = document.createElement('div'); d.className = 'jmsg ' + who; d.textContent = text; jlog.appendChild(d); jlog.scrollTop = jlog.scrollHeight; return d; };
+const ask = async q => {
+  q = q.trim().slice(0, 400); if (!q || jbusy) return;
+  addMsg('me', q); jin.value = ''; jsug.hidden = true;
+  if (asked >= LIMIT) { addMsg('bot', "That's all the questions I can answer for now. For more, email Benadic at " + EMAIL + "."); return; }
+  asked++; try { sessionStorage.setItem('jeffyAsked', asked); } catch (e) {}
+  jbusy = true; jsend.disabled = true; const t = addMsg('bot typing', 'Jeffy is typing…');
+  let a = '';
+  if (JEFFY_URL) {
+    try {
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 15000);
+      const r = await fetch(JEFFY_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: hist.concat([{ role: 'user', content: q }]).slice(-8) }), signal: ctl.signal });
+      clearTimeout(tm);
+      if (r.ok) { const j = await r.json(); a = typeof j.answer === 'string' ? j.answer : ''; }
+    } catch (e) { a = ''; }
+  } else { await new Promise(r => setTimeout(r, 450)); }
+  if (!a) a = prepared(q);
+  hist.push({ role: 'user', content: q }, { role: 'assistant', content: a }); hist = hist.slice(-8);
+  t.className = 'jmsg bot'; t.textContent = a; jlog.scrollTop = jlog.scrollHeight;
+  jbusy = false; jsend.disabled = false;
+};
+const openJ = o => { jpanel.hidden = !o; jfab.setAttribute('aria-expanded', o); if (o) { if (!jlog.children.length) addMsg('bot', "Hi, I'm Jeffy, Benadic's AI assistant. Ask me about his ventures, his story or how to reach him."); setTimeout(() => jin.focus({ preventScroll: true }), 120); } else jfab.focus({ preventScroll: true }); };
+jfab.addEventListener('click', () => openJ(jpanel.hidden));
+document.getElementById('jx').addEventListener('click', () => openJ(false));
+addEventListener('keydown', e => { if (e.key === 'Escape' && !jpanel.hidden) openJ(false); });
+jform.addEventListener('submit', e => { e.preventDefault(); ask(jin.value); });
+jsug.querySelectorAll('button').forEach(b => b.addEventListener('click', () => ask(b.textContent)));
+if (!reduce) setTimeout(() => { jfab.classList.add('hint'); setTimeout(() => jfab.classList.remove('hint'), 3500); }, 2500);
 // barcode
 let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 document.getElementById('bars').innerHTML = Array.from({length: 26}, () => '<s style="width:' + (0.15 + rnd() * 0.45).toFixed(2) + 'cqw"></s>').join('');
