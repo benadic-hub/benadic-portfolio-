@@ -250,6 +250,70 @@ html.book .roles{grid-template-columns:repeat(2,minmax(0,1fr))}
 html.book .photo .wrap{padding-block:28px}
 html.book .photo figure img{aspect-ratio:4/3;max-height:34svh}
 html.dragging,html.dragging *{-webkit-user-select:none;user-select:none}
+
+#mbook{display:none}
+html.book #mbook{display:block}
+html.book body>main,html.book body>section,html.book body>nav{display:none}
+html.book .bpage.mp{overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 22px 88px;touch-action:none}
+.mp .mfit{width:100%;transform-origin:0 0}
+.mp .kicker{margin-bottom:8px}
+.mh{font-size:clamp(28px,4.6svh,40px);font-weight:800;line-height:1.04}
+.mbig{font-size:clamp(36px,6svh,52px)}
+.mdeck{margin-top:10px;font:italic 400 clamp(17px,2.3svh,20px)/1.4 "Bodoni Moda",Georgia,serif;color:var(--mut)}
+.mtxt{margin-top:10px;font-size:clamp(14px,1.95svh,16px);line-height:1.5;color:#2C2925}
+.msteps{margin-top:clamp(14px,2.4svh,24px);border-top:2px solid var(--ink)}
+.mstep{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:12px;padding:clamp(10px,1.6svh,14px) 0;border-bottom:1px solid var(--line)}
+.myr{font:700 14px/1.3 Inter,sans-serif;color:var(--m)}
+.mstep b{display:block;font:700 clamp(17px,2.3svh,19px)/1.2 "Bodoni Moda",Georgia,serif}
+.mstep p{margin-top:3px;font-size:clamp(14px,1.9svh,15px);line-height:1.45;color:#3A3530}
+.mroles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.mroles span{font-size:13px;font-weight:600;padding:6px 8px;border:1px solid var(--line);background:#FBF8F2;line-height:1.25}
+.mp.mdark{background:var(--ink);color:var(--cream)}
+.mp.mdark .kicker{color:var(--gold)}
+.mp.mdark .mtxt{color:#D9CCBD}
+.mp.mwhite{background:#fff}
+.mphoto{margin:0 -22px 14px;height:clamp(150px,30svh,300px);overflow:hidden}
+.mphoto img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent)}
+.mflags{margin-top:14px}
+.mflags .marquee{margin-top:0}
+.mp .tags{margin-top:12px}
+.mquote{margin:clamp(14px,2.4svh,24px) 0 0;padding:14px 0;border-top:2px solid var(--m);border-bottom:1px solid var(--line);font:italic 500 clamp(18px,2.6svh,22px)/1.35 "Bodoni Moda",Georgia,serif;color:var(--m)}
+.mquote cite{display:block;margin-top:8px;font:600 13px Inter,sans-serif;font-style:normal;color:var(--mut)}
+.mflag{display:grid;grid-template-columns:42% minmax(0,1fr);gap:14px;align-items:center;margin-top:clamp(12px,2svh,20px);padding-top:clamp(12px,2svh,20px);border-top:2px solid var(--ink)}
+.mring{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.mring svg{position:absolute;inset:0;width:100%;height:100%}
+.mring img{position:relative;height:70%;width:auto;animation:float 5s ease-in-out infinite;filter:drop-shadow(0 12px 12px rgba(0,0,0,.15))}
+.mflag h3{font-size:clamp(26px,3.8svh,34px);font-weight:800;margin-top:4px}
+.mflag p{margin-top:6px;font-size:clamp(14px,1.9svh,15px);color:var(--mut);line-height:1.45}
+.mpills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(10px,1.8svh,18px);border-top:1px solid var(--line)}
+.mpills div{padding:10px 8px 0 0}
+.mpills div+div{padding-left:10px;border-left:1px solid var(--line)}
+.mpills b{display:block;font:700 15px/1.2 "Bodoni Moda",Georgia,serif}
+.mpills span{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.mrows{margin-top:clamp(12px,2.2svh,22px);border-top:2px solid var(--ink)}
+.mrow{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;padding:clamp(10px,1.7svh,15px) 0;border-bottom:1px solid var(--line)}
+.mrow b{display:block;font:700 clamp(19px,2.6svh,22px)/1.15 "Bodoni Moda",Georgia,serif;margin-top:2px}
+.mrow p{font-size:14px;color:var(--mut);margin-top:3px;line-height:1.4}
+.mfact{display:grid;grid-template-columns:34% minmax(0,1fr);gap:14px;align-items:center}
+.mcut{width:100%;max-height:62svh;object-fit:contain;object-position:50% 0;-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent);mask-image:linear-gradient(to bottom,#000 80%,transparent)}
+.mfact .mh{font-size:clamp(24px,3.6svh,32px)}
+.mdl{margin:12px 0 0;border-top:2px solid var(--ink)}
+.mdl div{padding:8px 0;border-bottom:1px solid var(--line)}
+.mdl dt{font:700 12.5px Inter,sans-serif;color:var(--m)}
+.mdl dd{margin:2px 0 0;font-size:13.5px;line-height:1.4}
+.mtools{margin-top:clamp(8px,1.6svh,16px);border-top:2px solid var(--ink)}
+.mtools .tgroup{grid-template-columns:minmax(0,1fr);gap:4px;padding:clamp(8px,1.3svh,12px) 0}
+.mtools .gh{font-size:17px}
+.mtools .lrow{padding:4px 0 6px}
+.mtools .ltrack{gap:14px}
+.mtools .ltrack .tool{width:72px;gap:6px}
+.mtools .chip{width:clamp(44px,6.6svh,56px);height:clamp(44px,6.6svh,56px);border-radius:14px}
+.mtools .chip svg,.mtools .chip img{width:clamp(24px,3.4svh,30px);height:clamp(24px,3.4svh,30px)}
+.mtools .chip .mono{font-size:18px}
+.mtools .tn{font-size:12.5px}
+.mways{display:flex;flex-direction:column;gap:14px;margin-top:28px;font-size:19px}
+.mways a{color:var(--cream);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:6px;width:max-content;max-width:100%;overflow-wrap:anywhere}
+.mfoot{margin-top:36px;font-size:13px;color:#9A8E82}
 .bookbar{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));z-index:500;transform:translateX(-50%);align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(20,20,20,.86);backdrop-filter:blur(8px);color:var(--cream)}
 html.book .bookbar{display:flex}
 .bookbar button{width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}
@@ -540,6 +604,75 @@ html.book .jfab{bottom:max(14px,env(safe-area-inset-bottom));right:12px;width:54
 <span class="pno" id="pno" aria-live="polite"></span>
 <button type="button" id="bnext" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
+<div id="mbook" aria-label="The Founder Issue, phone edition">
+<section class="mp" aria-label="Cover story"><div class="mfit">
+<p class="kicker">Cover story</p>
+<h2 class="mh">Built to close the gap.</h2>
+<p class="mdeck">S J Benadic Amalan is building the technology he wished India already had.</p>
+<div class="msteps">
+<div class="mstep"><span class="myr">2015</span><div><b>First venture</b><p>In college, he started Offer Zone 360, an online store for branded surplus menswear.</p></div></div>
+<div class="mstep"><span class="myr">2019–23</span><div><b>Four roles, on purpose</b><p>He freelanced through every layer of a digital business.</p><div class="mroles"><span>UI/UX designer</span><span>Full-stack developer</span><span>Digital marketer</span><span>Business analyst</span></div></div></div>
+<div class="mstep"><span class="myr">Today</span><div><b>Founder in Madurai</b><p>CossmicRings Solution Pvt. Ltd., with the brands Upbrando and PLANeT.</p></div></div>
+</div>
+</div></section>
+<section class="mp mdark" aria-label="Field research"><div class="mfit">
+<figure class="mphoto"><img src="img/fair.webp" alt="Benadic outside the Canton Fair complex in Guangzhou"></figure>
+<p class="kicker">Field research</p>
+<h2 class="mh">8+ trips to the Canton Fair.</h2>
+<p class="mtxt">Travelling alone to Guangzhou, the Gulf and Southeast Asia, he saw technology 30 to 50 years ahead of most developing markets. Closing that gap became the mission.</p>
+<div class="mflags" data-clone="marquee"></div>
+</div></section>
+<section class="mp" aria-label="The approach"><div class="mfit">
+<p class="kicker">The approach</p>
+<h2 class="mh">Technology first. Done honestly.</h2>
+<p class="mtxt">Technology is his way into traditional industries. He has trained in hydroponics, natural cosmetics, FMCG and soft drinks, and the hydroponics work became PLANeT.</p>
+<div class="tags"><span>Hydroponics</span><span>Natural cosmetics</span><span>FMCG</span><span>Cool drinks</span></div>
+<blockquote class="mquote">"I pour my heart into making products that are genuinely natural, with no chemicals, just goodness that's kind to you and the planet."<cite>S J Benadic Amalan</cite></blockquote>
+</div></section>
+<section class="mp mwhite" aria-label="The product line"><div class="mfit">
+<p class="kicker">The product line</p>
+<h2 class="mh">Five ventures. One team in Madurai.</h2>
+<p class="mtxt">Three brands, CossmicRings, Upbrando and PLANeT, under CossmicRings Solution Pvt. Ltd.</p>
+<div class="mflag"><div class="mring"><svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#6E0F1C"><circle cx="100" cy="100" r="50" opacity=".2"/><circle cx="100" cy="100" r="72" opacity=".13"/><circle cx="100" cy="100" r="94" opacity=".08"/></g></svg><img src="img/ring.webp" alt="The CossmicRings NFC ring"></div>
+<div><span class="k">Flagship</span><h3>CossmicRings</h3><p>One NFC ring to pay, share who you are and carry your health card.</p></div></div>
+<div class="mpills"><div><b>RingPay</b><span>Tap to pay</span></div><div><b>Profile</b><span>Share identity</span></div><div><b>Health &amp; SOS</b><span>ABHA card</span></div></div>
+</div></section>
+<section class="mp mwhite" aria-label="More ventures"><div class="mfit">
+<p class="kicker">The product line</p>
+<h2 class="mh">Also in the works.</h2>
+<div class="mrows"><div class="mrow"><span class="chip pchip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#6E0F1C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></span><div><span class="k">Identity</span><b>One Link</b><p>Professional and personal profiles in one place, for India and the diaspora.</p></div></div><div class="mrow"><span class="chip pchip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#6E0F1C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M11 7.2 6.2 15.8M13 7.2l4.8 8.6M7.4 18h9.2"/></svg></span><div><span class="k">Brand · Upbrando</span><b>Upbrando AgentOS</b><p>A creative agency run by a team of AI agents.</p></div></div><div class="mrow"><span class="chip pchip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#6E0F1C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5v-5h4v5"/></svg></span><div><span class="k">Smart home</span><b>Jeff AI Home Chief</b><p>A local-first home brain, piloting in the Madurai office.</p></div></div><div class="mrow"><span class="chip pchip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/></svg></span><div><span class="k">Brand · Farm tech</span><b>PLANeT</b><p>Hydroponics and farm tech. Motto: “Plant the planet.”</p></div></div></div>
+</div></section>
+<section class="mp" aria-label="Fact file"><div class="mfit mfact">
+<img class="mcut" src="img/studio-cut.webp" alt="Benadic in a maroon shirt and white veshti">
+<div>
+<p class="kicker">Fact file</p>
+<h2 class="mh">S J Benadic Amalan</h2>
+<dl class="mdl">
+<div><dt>Work</dt><dd>Founder, CossmicRings Solution Pvt. Ltd. Brands: Upbrando, PLANeT</dd></div>
+<div><dt>Based in</dt><dd>Madurai, Tamil Nadu</dd></div>
+<div><dt>Studying</dt><dd>MS in Computer Science, Scaler Neovarsity (part-time)</dd></div>
+<div><dt>Education</dt><dd>MBA, Business Analytics (with IBM). B.E. ECE, Jeppiaar Engineering College</dd></div>
+<div><dt>Languages</dt><dd>Tamil, English, Malayalam, Hindi</dd></div>
+</dl>
+</div>
+</div></section>
+<section class="mp" aria-label="The toolkit"><div class="mfit">
+<p class="kicker">The toolkit</p>
+<h2 class="mh">The platforms behind the work.</h2>
+<div class="mtools" data-groups="0,1,2,3"></div>
+</div></section>
+<section class="mp" aria-label="The toolkit, continued"><div class="mfit">
+<p class="kicker">The toolkit, continued</p>
+<h2 class="mh">Business, marketing and SEO.</h2>
+<div class="mtools" data-groups="4,5,6"></div>
+</div></section>
+<section class="mp mdark" aria-label="Back page"><div class="mfit">
+<p class="kicker">Back page</p>
+<h2 class="mh mbig">Partner, invest or pilot the ring.</h2>
+<div class="mways"><a href="mailto:sjbennyamalan@gmail.com">sjbennyamalan@gmail.com</a><a href="tel:+919597959015">+91 95979 59015</a></div>
+<p class="mfoot">© 2026 S J Benadic Amalan · Madurai, Tamil Nadu, India</p>
+</div></section>
+</div>
 <div id="jeffy">
 <button type="button" class="jfab" id="jfab" aria-label="Ask Jeffy AI about Benadic" aria-expanded="false" aria-controls="jpanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg><span class="jlbl">Ask Jeffy AI</span></button>
 <section class="jpanel" id="jpanel" role="dialog" aria-label="Jeffy AI chat" hidden>
@@ -565,7 +698,15 @@ const setFold = () => document.querySelectorAll('details.fold').forEach(d => { d
 setFold(); mqPhone.addEventListener('change', setFold);
 // ---- book mode (phones) ----
 const bb = document.getElementById('bookbar'), pno = document.getElementById('pno'), bprev = document.getElementById('bprev'), bnext = document.getElementById('bnext');
-const pages = [document.getElementById('top'), ...document.getElementById('chapters').children, document.getElementById('products'), document.getElementById('fact'), document.getElementById('toolkit'), document.getElementById('contact')];
+const mbook = document.getElementById('mbook');
+mbook.querySelectorAll('[data-clone="marquee"]').forEach(el => { const m = document.querySelector('#fair .marquee'); if (m) el.appendChild(m.cloneNode(true)); });
+const tg = [...document.querySelectorAll('#toolkit .tgroup')];
+mbook.querySelectorAll('.mtools').forEach(el => el.dataset.groups.split(',').forEach(i => { const g = tg[+i]; if (g) { const c = g.cloneNode(true); c.classList.remove('rv'); el.appendChild(c); } }));
+const pages = [document.getElementById('top'), ...mbook.children];
+const fitPages = () => { if (!bookOn) return; mbook.querySelectorAll('.mp').forEach(p => { const f = p.querySelector('.mfit'); f.style.transform = ''; f.style.width = ''; f.style.marginBottom = ''; const cs = getComputedStyle(p), avail = p.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), h = f.offsetHeight; if (h > avail) { const r = Math.max(.55, avail / h); f.style.transform = 'scale(' + r + ')'; f.style.width = (100 / r) + '%'; f.style.marginBottom = (-(h * (1 - r))) + 'px'; } }); };
+addEventListener('resize', () => requestAnimationFrame(fitPages));
+if (document.fonts) document.fonts.ready.then(() => fitPages());
+addEventListener('load', () => fitPages());
 const N = pages.length; let bi = 0, bookOn = false, busy = false;
 const setA = (p, a) => { p.style.transform = reduce ? 'translateX(' + (a / 180 * 100) + '%)' : 'perspective(1800px) rotateY(' + a + 'deg)'; p.style.setProperty('--shade', reduce ? 0 : Math.min(1, Math.abs(a) / 120)); };
 const layout = () => {
@@ -619,7 +760,7 @@ addEventListener('pointerup', up); addEventListener('pointercancel', up);
 addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
 bprev.addEventListener('click', () => turn(-1)); bnext.addEventListener('click', () => turn(1));
 addEventListener('keydown', e => { if (!bookOn || e.target.closest('input,textarea,#jeffy')) return; if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1); });
-const enterBook = () => { bookOn = true; root.classList.add('book'); pages.forEach(p => p.classList.add('bpage')); layout();
+const enterBook = () => { bookOn = true; root.classList.add('book'); pages.forEach(p => p.classList.add('bpage')); layout(); fitPages();
   if (!reduce && bi === 0) setTimeout(() => { if (bi === 0 && bookOn) { pages[0].classList.add('peek'); setTimeout(() => pages[0].classList.remove('peek'), 1400); } }, 1600); };
 const exitBook = () => { bookOn = false; root.classList.remove('book'); pages.forEach(p => { p.classList.remove('bpage', 'turning', 'peek'); ['transform', 'transition', 'zIndex', 'visibility', 'pointerEvents'].forEach(k => p.style[k] = ''); p.style.removeProperty('--shade'); }); };
 const setBook = () => mqPhone.matches ? enterBook() : exitBook();
