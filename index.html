@@ -121,7 +121,7 @@ details.fold>summary::-webkit-details-marker{display:none}
 details.fold.lbl>summary{display:none}
 .plus{display:none}
 .ffsum{display:none}
-.toc,.pager{display:none}
+.bookbar{display:none}
 .prod p{color:var(--mut);font-size:16px}
 .fact{padding:clamp(64px,8vw,112px) 0}
 .fact .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:start}
@@ -184,28 +184,31 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
 @media(max-width:600px){.pill3 div,.pill3 div+div{padding:14px 0;border-left:0}.pill3 div+div{border-top:1px solid var(--line)}.desk{padding:0;min-height:auto}.cover{width:100%;box-shadow:none}.scrollcue{display:none}.roles,.pill3{grid-template-columns:minmax(0,1fr)}.ff div{grid-template-columns:minmax(0,1fr);gap:2px}}
 
 @media(min-width:1000px){
-.desk{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch;padding:0;background:var(--paper);perspective:none;min-height:100svh}
-.cover{width:min(calc(100svh * .8),56vw);align-self:start;position:sticky;top:0;box-shadow:18px 0 40px -20px rgba(40,20,10,.45);transform:none!important}
+.desk{display:block;padding:0;min-height:0;background:var(--paper);perspective:none}
+.cover{width:100%;height:100vh;height:100svh;aspect-ratio:auto;box-shadow:none;transform:none!important;background:radial-gradient(42% 60% at 50% 40%,rgba(255,250,240,1) 0%,rgba(250,244,234,.85) 40%,rgba(240,233,223,0) 78%),linear-gradient(#EFEAE2,#E6E0D7)}
 .scrollcue{display:none}
-.toc{display:flex;flex-direction:column;justify-content:center;min-height:100svh;padding:clamp(20px,4vh,64px) clamp(32px,5vw,88px);border-left:1px solid var(--line);background:linear-gradient(90deg,#E9E2D6 0,var(--paper) 34px)}
-.tochead{display:flex;justify-content:space-between;font:700 13px Inter,sans-serif;letter-spacing:.08em;color:var(--m);border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:clamp(14px,3vh,40px)}
-.toc h2{font-size:clamp(38px,6vh,68px);font-weight:800;margin-top:4px}
-.toclist{list-style:none;margin:clamp(12px,2.6vh,36px) 0 0;padding:0;border-top:1px solid var(--line)}
-.toclist a{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:16px;align-items:baseline;padding:clamp(6px,1.25vh,15px) 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
-.toclist a:hover b{color:var(--m)}
-.pg{font:800 clamp(26px,4vh,40px)/1 "Bodoni Moda",Georgia,serif;color:var(--m)}
-.tt b{display:block;font:700 clamp(19px,1.5vw,23px)/1.2 "Bodoni Moda",Georgia,serif;transition:color .2s}
-.tt span{display:block;margin-top:3px;font-size:15px;color:var(--mut)}
-.tocfoot{margin-top:clamp(12px,2.4vh,32px);font-size:14px;color:var(--mut)}
-.tocfoot a{color:var(--m)}
-.contents{display:none}
+.mast{top:4.2vh}
+.mast span{transform:scaleX(.9)}
+.dateline{left:4vw;top:2.2vh;font-size:13px}
+.tab{right:4vw;font-size:13px;padding:12px 16px 22px}
+.frame{inset:14px}
+.who{width:auto;height:205vh;height:205svh;left:50%;top:-6vh;margin-left:-75.4vh;margin-left:-75.4svh}
+.fade{height:30%}
+.lines{left:4.5vw;right:4.5vw;width:auto;display:grid;grid-template-columns:minmax(0,22vw) minmax(0,1fr) minmax(0,22vw);row-gap:min(3.4vh,2.2vw);column-gap:24px;align-content:start}
+.lines .cl:nth-child(1){grid-area:1/1}.lines .cl:nth-child(2){grid-area:2/1}
+.lines .cl:nth-child(3){grid-area:1/3;text-align:right}.lines .cl:nth-child(4){grid-area:2/3;text-align:right}.lines .cl:nth-child(5){grid-area:3/3;text-align:right}
+.cl b{font-size:min(3.9vw,6.6vh)}
+.cl span{font-size:max(14px,min(1.25vw,2.2vh));margin-top:6px}
+.cl i{display:none}
+.head{left:4.5vw;bottom:6vh;width:40vw}
+.head small{font-size:13px}
+.head h1{font-size:min(4.4vw,7.6vh);margin-top:10px}
+.code{right:4.5vw;bottom:6vh;padding:10px 12px;gap:6px}
+.bars{height:46px;gap:3px}
+.code span{font-size:11px}
 }
 @media(min-width:601px) and (max-width:999px){.desk{background:var(--paper)}.cover{box-shadow:0 20px 50px -20px rgba(40,20,10,.45);transform:none!important}.scrollcue{color:var(--mut)}}
 @media(max-width:600px){
-.chapters{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;outline:none}
-.chapters::-webkit-scrollbar{display:none}
-.chapters>section{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;min-height:calc(100svh - 120px);display:flex;flex-direction:column;justify-content:center;border-bottom:0;padding-bottom:84px}
-.chapters>section.feat{display:grid;align-content:center}
 .chapters .opener h2{font-size:44px}
 .chapters .photo .wrap{padding-block:28px}
 .chapters .photo figure img{aspect-ratio:4/3;max-height:34svh}
@@ -214,15 +217,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
 .chapters .big b{font-size:36px}
 .chapters .roles{grid-template-columns:repeat(2,minmax(0,1fr))}
 .chapters .roles div{padding:14px}
-.pager{display:flex;position:sticky;bottom:14px;z-index:8;width:max-content;margin:-70px auto 18px;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(20,20,20,.88);backdrop-filter:blur(8px);color:var(--cream)}
-.pbtn{width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}
-.pbtn svg{width:20px;height:20px}
-.pbtn:disabled{opacity:.35}
-.pbtn:focus-visible{outline:2px solid var(--gold)}
-.dots{display:flex;gap:2px}
-.dots button{width:22px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
-.dots button::after{content:"";width:8px;height:8px;border-radius:50%;background:rgba(244,235,221,.35);transition:width .25s,background .25s}
-.dots button[aria-current="true"]::after{width:20px;border-radius:4px;background:var(--gold)}
 details.fold>summary{pointer-events:auto;cursor:pointer}
 details.fold.lbl>summary{display:flex;align-items:center;justify-content:space-between;min-height:52px;margin-top:20px;padding:0 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:600 16px Inter,sans-serif;color:var(--m)}
 .plus{display:block;position:relative;width:16px;height:16px;flex:none}
@@ -240,7 +234,33 @@ details[open]>summary .plus::after{transform:rotate(0)}
 .cutout img{max-height:400px}
 }
 @media(max-width:600px) and (max-height:720px){.cl b{font-size:7cqw}.lines{gap:2.4cqw}}
-@media(prefers-reduced-motion:reduce){.float,.shadow{animation:none}.lrow{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.ltrack{animation:none}.ltrack [aria-hidden]{display:none}html{scroll-behavior:auto}.in *{animation:none!important}.js .rv{opacity:1;transform:none;transition:none}}
+
+html.book,html.book body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.book .contents{display:none}
+html.book .chapters{display:block}
+html.book .bpage{position:fixed;inset:0;z-index:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-y;transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform;margin:0;max-width:none}
+:where(html.book .bpage){background:var(--paper)}
+html.book .bpage:not(.desk){padding-bottom:96px}
+html.book .bpage.wrap{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+html.book .bpage.feat,html.book .bpage.opener{display:flex;flex-direction:column;justify-content:center;min-height:100%;border-bottom:0}
+html.book .bpage.feat>*+*{margin-top:24px}
+html.book .bpage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to left,rgba(20,10,5,.35),rgba(20,10,5,.08) 45%,rgba(20,10,5,0) 75%);opacity:var(--shade,0)}
+html.book .bpage.turning{box-shadow:-18px 0 40px rgba(0,0,0,.25)}
+html.book .roles{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.book .photo .wrap{padding-block:28px}
+html.book .photo figure img{aspect-ratio:4/3;max-height:34svh}
+html.dragging,html.dragging *{-webkit-user-select:none;user-select:none}
+.bookbar{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));z-index:500;transform:translateX(-50%);align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(20,20,20,.86);backdrop-filter:blur(8px);color:var(--cream)}
+html.book .bookbar{display:flex}
+.bookbar button{width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}
+.bookbar button:disabled{opacity:.3}
+.bookbar svg{width:20px;height:20px}
+.bookbar.oncover{left:auto;right:0;bottom:auto;top:58%;transform:none;border-radius:999px 0 0 999px;padding:6px 6px 6px 14px;gap:0}
+.bookbar.oncover #bprev{display:none}
+.bookbar .pno{min-width:64px;text-align:center;font:600 14px Inter,sans-serif;font-variant-numeric:tabular-nums}
+@keyframes peek{0%,100%{transform:perspective(1800px) rotateY(0)}45%{transform:perspective(1800px) rotateY(-22deg)}}
+html.book .bpage.peek{animation:peek 1.3s ease-in-out 1}
+@media(prefers-reduced-motion:reduce){html.book .bpage.peek{animation:none}.float,.shadow{animation:none}.lrow{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.ltrack{animation:none}.ltrack [aria-hidden]{display:none}html{scroll-behavior:auto}.in *{animation:none!important}.js .rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -348,13 +368,6 @@ details[open]>summary .plus::after{transform:rotate(0)}
 <div class="code" aria-hidden="true"><div class="bars" id="bars"></div><span>CR-2026-12</span></div>
 </div>
 <div class="scrollcue">Scroll to open the issue</div>
-<aside class="toc" aria-label="In this issue">
-<div class="tochead"><span>BENADIC</span><span>December 2026</span></div>
-<p class="kicker">Contents</p>
-<h2>In this issue</h2>
-<ol class="toclist"><li><a href="#story"><span class="pg">6</span><span class="tt"><b>The cover story</b><span>From a college side hustle to five ventures in Madurai.</span></span></a></li><li><a href="#fair"><span class="pg">12</span><span class="tt"><b>Field research</b><span>Eight-plus trips to the Canton Fair, and the gap he saw there.</span></span></a></li><li><a href="#approach"><span class="pg">18</span><span class="tt"><b>The approach</b><span>Technology first, then traditional industries, done honestly.</span></span></a></li><li><a href="#products"><span class="pg">22</span><span class="tt"><b>The product line</b><span>CossmicRings, One Link, AgentOS, Jeff AI Home Chief and PLANeT.</span></span></a></li><li><a href="#fact"><span class="pg">30</span><span class="tt"><b>Fact file</b><span>Work, education and the languages he speaks.</span></span></a></li><li><a href="#toolkit"><span class="pg">34</span><span class="tt"><b>The toolkit</b><span>Seven groups of platforms behind the work.</span></span></a></li><li><a href="#contact"><span class="pg">40</span><span class="tt"><b>Back page</b><span>Partner, invest or pilot the ring.</span></span></a></li></ol>
-<p class="tocfoot">The Founder Issue · S J Benadic Amalan, Madurai · <a href="#story">Start reading</a></p>
-</aside>
 </header>
 
 <nav class="contents" aria-label="In this issue">
@@ -407,11 +420,6 @@ details[open]>summary .plus::after{transform:rotate(0)}
 <div class="rv"><p class="yr">The approach</p><h3>Technology first. Then everything else, done honestly.</h3><p class="body" style="margin-top:18px">Mastering technology gives him a way into traditional industries. He has trained across hydroponics, natural cosmetics, FMCG and soft-drink manufacturing, with one rule for all of them: be clear about what goes in. The hydroponics work became PLANeT, his farm-tech division.</p><div class="tags"><span>Hydroponics</span><span>Natural cosmetics</span><span>FMCG</span><span>Cool drinks</span></div></div>
 <blockquote class="pull rv" style="margin:0">"I pour my heart into making products that are genuinely natural, with no chemicals, just goodness that's kind to you and the planet."<cite>S J Benadic Amalan</cite></blockquote>
 </section>
-</div>
-<div class="pager" id="pager" aria-label="Story pages">
-<button type="button" class="pbtn" id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<div class="dots" id="dots"></div>
-<button type="button" class="pbtn" id="next" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
 </main>
 
@@ -491,6 +499,11 @@ details[open]>summary .plus::after{transform:rotate(0)}
 </div>
 </section>
 
+<div class="bookbar" id="bookbar" aria-label="Pages">
+<button type="button" id="bprev" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<span class="pno" id="pno" aria-live="polite"></span>
+<button type="button" id="bnext" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
 <script>
 {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -504,17 +517,67 @@ document.querySelectorAll('.tool').forEach(t => { const c = t.querySelector('.ch
 const mqPhone = matchMedia('(max-width: 600px)');
 const setFold = () => document.querySelectorAll('details.fold').forEach(d => { d.open = !mqPhone.matches; });
 setFold(); mqPhone.addEventListener('change', setFold);
-const chs = document.getElementById('chapters'), dotsEl = document.getElementById('dots'), prevB = document.getElementById('prev'), nextB = document.getElementById('next');
-const slides = [...chs.children];
-dotsEl.innerHTML = slides.map((_, i) => '<button type="button" aria-label="Page ' + (i + 1) + ' of ' + slides.length + '"></button>').join('');
-const dotBtns = [...dotsEl.children];
-const cur = () => Math.round(chs.scrollLeft / Math.max(1, chs.clientWidth));
-const go = i => { i = Math.max(0, Math.min(slides.length - 1, i)); chs.scrollTo({ left: i * chs.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); };
-const sync = () => { const i = cur(); dotBtns.forEach((b, k) => b.setAttribute('aria-current', k === i ? 'true' : 'false')); prevB.disabled = i === 0; nextB.disabled = i === slides.length - 1; };
-dotBtns.forEach((b, k) => b.addEventListener('click', () => go(k)));
-prevB.addEventListener('click', () => go(cur() - 1)); nextB.addEventListener('click', () => go(cur() + 1));
-chs.addEventListener('keydown', e => { if (!mqPhone.matches) return; if (e.key === 'ArrowRight') { e.preventDefault(); go(cur() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur() - 1); } });
-chs.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true }); sync();
+// ---- book mode (phones) ----
+const bb = document.getElementById('bookbar'), pno = document.getElementById('pno'), bprev = document.getElementById('bprev'), bnext = document.getElementById('bnext');
+const pages = [document.getElementById('top'), ...document.getElementById('chapters').children, document.getElementById('products'), document.getElementById('fact'), document.getElementById('toolkit'), document.getElementById('contact')];
+const N = pages.length; let bi = 0, bookOn = false, busy = false;
+const setA = (p, a) => { p.style.transform = reduce ? 'translateX(' + (a / 180 * 100) + '%)' : 'perspective(1800px) rotateY(' + a + 'deg)'; p.style.setProperty('--shade', reduce ? 0 : Math.min(1, Math.abs(a) / 120)); };
+const layout = () => {
+  pages.forEach((p, k) => {
+    p.style.transition = ''; p.classList.remove('turning');
+    if (k < bi) { setA(p, -180); p.style.zIndex = 10 + k; p.style.visibility = k === bi - 1 ? 'visible' : 'hidden'; p.style.pointerEvents = 'none'; }
+    else { setA(p, 0); p.style.zIndex = 300 - k; p.style.visibility = k <= bi + 1 ? 'visible' : 'hidden'; p.style.pointerEvents = k === bi ? '' : 'none'; }
+  });
+  pno.textContent = bi === 0 ? 'Open' : bi + ' / ' + (N - 1); bb.classList.toggle('oncover', bi === 0);
+  bprev.disabled = bi === 0; bnext.disabled = bi === N - 1;
+};
+const turn = (dir, from) => {
+  if (busy) return; const fwd = dir > 0;
+  if ((fwd && bi >= N - 1) || (!fwd && bi <= 0)) { if (from !== undefined) layout(); return; }
+  const p = fwd ? pages[bi] : pages[bi - 1];
+  busy = true; p.style.visibility = 'visible'; p.style.zIndex = 400; p.classList.add('turning');
+  if (from === undefined) setA(p, fwd ? 0 : -180);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    p.style.transition = 'transform ' + (reduce ? '.25s ease' : '.6s cubic-bezier(.3,.6,.25,1)');
+    setA(p, fwd ? -180 : 0);
+    setTimeout(() => { bi += fwd ? 1 : -1; busy = false; layout(); if (!fwd) pages[bi].scrollTop = pages[bi].scrollTop; }, reduce ? 260 : 620);
+  }));
+};
+const revert = (p, a) => { busy = true; p.style.transition = 'transform .35s ease'; setA(p, a); setTimeout(() => { busy = false; layout(); }, 360); };
+let sx = 0, sy = 0, st = 0, mode = null, moved = false, dragP = null;
+const down = e => { if (!bookOn || busy || e.button > 0) return; sx = e.clientX; sy = e.clientY; st = performance.now(); mode = null; moved = false; dragP = null; };
+const move = e => {
+  if (!bookOn || busy || st === 0) return;
+  const dx = e.clientX - sx, dy = e.clientY - sy, W = innerWidth;
+  if (!mode) {
+    if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+    if (dx < 0 && bi < N - 1) { mode = 'f'; dragP = pages[bi]; }
+    else if (dx > 0 && bi > 0) { mode = 'b'; dragP = pages[bi - 1]; dragP.style.visibility = 'visible'; dragP.style.zIndex = 400; }
+    else { st = 0; return; }
+    moved = true; dragP.style.transition = 'none'; dragP.classList.add('turning'); root.classList.add('dragging'); getSelection()?.removeAllRanges();
+  }
+  if (mode === 'f') setA(dragP, Math.max(-180, Math.min(0, dx / W * 200)));
+  else setA(dragP, Math.min(0, -180 + Math.max(0, dx / W * 200)));
+};
+const up = e => {
+  if (!bookOn || st === 0) return; const dx = e.clientX - sx, dt = performance.now() - st, W = innerWidth; st = 0; root.classList.remove('dragging');
+  if (!mode) return;
+  const go = Math.abs(dx) > W * .22 || Math.abs(dx) / dt > .5;
+  if (mode === 'f') { go ? (busy = false, turn(1, true)) : revert(dragP, 0); }
+  else { go ? (busy = false, turn(-1, true)) : revert(dragP, -180); }
+  mode = null;
+};
+addEventListener('pointerdown', down, { passive: true });
+addEventListener('pointermove', move, { passive: true });
+addEventListener('pointerup', up); addEventListener('pointercancel', up);
+addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+bprev.addEventListener('click', () => turn(-1)); bnext.addEventListener('click', () => turn(1));
+addEventListener('keydown', e => { if (!bookOn) return; if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1); });
+const enterBook = () => { bookOn = true; root.classList.add('book'); pages.forEach(p => p.classList.add('bpage')); layout();
+  if (!reduce && bi === 0) setTimeout(() => { if (bi === 0 && bookOn) { pages[0].classList.add('peek'); setTimeout(() => pages[0].classList.remove('peek'), 1400); } }, 1600); };
+const exitBook = () => { bookOn = false; root.classList.remove('book'); pages.forEach(p => { p.classList.remove('bpage', 'turning', 'peek'); ['transform', 'transition', 'zIndex', 'visibility', 'pointerEvents'].forEach(k => p.style[k] = ''); p.style.removeProperty('--shade'); }); };
+const setBook = () => mqPhone.matches ? enterBook() : exitBook();
+setBook(); mqPhone.addEventListener('change', setBook);
 // barcode
 let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 document.getElementById('bars').innerHTML = Array.from({length: 26}, () => '<s style="width:' + (0.15 + rnd() * 0.45).toFixed(2) + 'cqw"></s>').join('');
