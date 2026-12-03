@@ -15,11 +15,10 @@ const MODEL = "claude-haiku-5-5";
 const PROFILE = `
 S J Benadic Amalan ("Benny") is a founder based in Madurai, Tamil Nadu, India.
 Company: CossmicRings Solution Pvt. Ltd., a registered Indian IT startup, bootstrapped and built in-house. Brands: CossmicRings, Upbrando and PLANeT (written exactly like that). Small team in Madurai.
-Products and ventures:
-- CossmicRings (flagship): one NFC ring for paying with a tap (RingPay, tokenised RuPay), sharing identity (Digital profile) and carrying the ABHA health card with emergency masking (Health & SOS). Designed around RBI contactless rules, Aadhaar eKYC and the DPDP Act.
-- One Link: the digital identity part of CossmicRings; professional and personal profiles in one place, launching for India and the diaspora.
+Four ventures:
+- CossmicRings (flagship, founded 2024): one NFC ring with three products inside it: RingPay (tap to pay, tokenised RuPay), One Link (professional and personal profiles, shared with a tap; launching for India and the diaspora) and Health & SOS (ABHA health card with emergency masking). Designed around RBI contactless rules, Aadhaar eKYC and the DPDP Act.
 - Upbrando AgentOS (brand: Upbrando): a creative agency run by AI agents, from CEO, COO and CTO agents down to specialists.
-- Jeff AI Home Chief (Cossmic Home OS): a local-first smart home brain on its own server, piloting in the Madurai office.
+- Jeffy AI: a standalone AI assistant that works across all the other products (the assistant on this site).
 - PLANeT: his hydroponics and farm-tech division. Motto: "Plant the planet".
 Story: In 2015, while in college, he started Offer Zone 360, an online store selling branded surplus menswear. From 2019 to 2023 he freelanced, on purpose, as a UI/UX designer, full-stack developer, digital marketer and business analyst.
 Field research: he has visited China's Canton Fair in Guangzhou more than eight times, travelling alone, and has also been to Dubai, Sharjah, Singapore, Malaysia, Thailand, Sri Lanka and Bahrain. What he saw felt 30 to 50 years ahead of most developing markets; closing that gap is his mission.
