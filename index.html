@@ -24,21 +24,35 @@ a{color:inherit}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 .disp{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.01em}
 /* gate */
-.gate{position:fixed;inset:0;z-index:1000;background:#141414;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;transition:opacity .45s,visibility .45s}
+.gate{position:fixed;inset:0;z-index:1000;background:#141414;display:flex;flex-direction:column;overflow-y:auto;transition:opacity .45s,visibility .45s}
 .gate.gone{opacity:0;visibility:hidden}
-.gate .mark{position:absolute;top:22px;left:max(4vw,18px);font-size:34px;color:var(--red)}
-.gate h1{margin:0;font:500 clamp(30px,5vw,56px)/1.1 Inter,sans-serif;text-align:center}
-.gate ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(14px,2.2vw,28px);margin:clamp(24px,4vw,40px) 0 0;padding:0}
-.prof{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--mut)}
-.pav{width:clamp(96px,11vw,150px);aspect-ratio:1;border-radius:8px;display:grid;place-items:center;background:var(--c);box-shadow:inset 0 -30px 50px rgba(0,0,0,.25);outline:3px solid transparent;transition:outline-color .2s,transform .2s}
+.gposter{position:relative;flex:none;height:min(58svh,620px);overflow:hidden;background:#000}
+.gtrack{display:flex;height:100%;transition:transform .9s cubic-bezier(.65,0,.35,1)}
+.gtrack img{flex:0 0 var(--sw,100%);width:var(--sw,100%);height:100%;object-fit:cover;max-width:none}
+@media(min-width:700px){.gposter{--sw:calc(100% / 3)}}@media(min-width:1100px){.gposter{--sw:25%}}@media(min-width:1600px){.gposter{--sw:20%}}
+.gposter::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 45%,rgba(20,20,20,.85) 82%,#141414);pointer-events:none}
+.gate .mark{position:absolute;z-index:2;top:18px;left:max(4vw,18px);font-size:34px;color:var(--red)}
+.gtitle{position:absolute;z-index:2;left:0;right:0;bottom:44px;text-align:center;padding:0 18px}
+.gtitle .series{justify-content:center}
+.gt{margin:6px auto 0;font-size:clamp(34px,5vw,64px);line-height:.95;max-width:14em;text-wrap:balance}
+.gs{margin:8px 0 0;font-size:14px;color:#e5e5e5}
+.gdots{display:flex;justify-content:center;gap:5px;margin-top:12px}
+.gdots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.35);transition:width .4s,background .4s}
+.gdots i.on{width:18px;background:var(--red)}
+.gpanel{position:relative;z-index:3;flex:1;margin-top:-28px;background:#141414;border-radius:28px 28px 0 0;box-shadow:0 -14px 30px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;padding:26px 20px 28px}
+.gate h1{margin:0;font:600 clamp(22px,2.4vw,32px)/1.2 Inter,sans-serif;text-align:center}
+.gate ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(14px,2.2vw,28px);margin:22px 0 0;padding:0}
+.prof{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--mut)}
+.pav{width:clamp(84px,8vw,120px);aspect-ratio:1;border-radius:8px;display:grid;place-items:center;background:var(--c);box-shadow:inset 0 -30px 50px rgba(0,0,0,.25);outline:3px solid transparent;transition:outline-color .2s,transform .2s}
 .pav svg{width:46%;height:46%}
 .prof:hover .pav,.prof:focus-visible .pav{outline-color:#fff;transform:scale(1.04)}
 .prof:hover,.prof:focus-visible{color:#fff}
-.pnm{font-size:clamp(15px,1.4vw,19px)}
-.gate .gnote{margin-top:36px;font-size:13px;color:#808080;text-align:center}
-.gate .skip{margin-top:14px;background:none;border:1px solid #808080;color:#808080;padding:8px 18px;letter-spacing:.12em;font-size:13px;cursor:pointer}
+.pnm{font-size:clamp(14px,1.3vw,17px)}
+.gate .gnote{margin:14px 0 0;font-size:12.5px;color:#808080;text-align:center}
+.gate .skip{margin-top:16px;background:none;border:1px solid #808080;color:#b3b3b3;padding:8px 22px;letter-spacing:.12em;font-size:13px;cursor:pointer}
 .gate .skip:hover{color:#fff;border-color:#fff}
-@media(max-width:600px){.gate ul{display:grid;grid-template-columns:repeat(2,auto);gap:22px 26px}.pav{width:108px}}
+@media(max-width:600px){.gposter{height:52svh}.gate ul{display:grid;grid-template-columns:repeat(4,auto);gap:14px}.pav{width:72px}.pnm{font-size:12.5px}.gt{font-size:34px}}
+@media(max-width:600px) and (min-height:760px){.gate ul{grid-template-columns:repeat(2,auto);gap:16px 30px}.pav{width:84px}}
 /* nav */
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:clamp(14px,2.4vw,36px);padding:14px max(4vw,16px);background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,0));transition:background .3s}
 .nav.solid{background:#141414}
@@ -351,11 +365,15 @@ main{position:relative;z-index:2;margin-top:-56px}
   <path fill="#ce1126" d="M640 0H96l110.7 48L96 96l110.7 48L96 192l110.7 48L96 288l110.7 48L96 384l110.7 48L96 480h544"/>
 </symbol></defs></svg>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateh">
+<div class="gposter"><div class="gtrack" id="gtrack"><img src="img/p/fair-veshti.webp" alt="" style="object-position:50% 30%" fetchpriority="high"><img data-src="img/p/fair-lobby.webp" alt="" style="object-position:50% 25%"><img data-src="img/p/booth-bike.webp" alt="" style="object-position:50% 20%"><img data-src="img/p/bridge.webp" alt="" style="object-position:80% 40%"><img data-src="img/p/friends.webp" alt="" style="object-position:50% 35%"><img data-src="img/p/fair-flowers.webp" alt="" style="object-position:60% 30%"><img data-src="img/p/night-city.webp" alt="" style="object-position:70% 50%"><img data-src="img/p/booth-close.webp" alt="" style="object-position:40% 30%"><img data-src="img/p/fountain.webp" alt="" style="object-position:50% 45%"><img data-src="img/p/square.webp" alt="" style="object-position:50% 30%"><img data-src="img/p/festive.webp" alt="" style="object-position:50% 40%"><img data-src="img/p/evening-walk.webp" alt="" style="object-position:62% 50%"></div>
 <span class="mark disp" aria-hidden="true">BENADIC</span>
-<h1 id="gateh">Who's visiting?</h1>
+<div class="gtitle"><p class="series"><span class="b disp" aria-hidden="true">B</span>FOUNDER SERIES</p><p class="gt disp">The founder closing India's technology gap</p><div class="gdots" id="gdots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div class="gpanel">
+<h1 id="gateh">Choose your profile</h1>
 <ul><li><button type="button" class="prof" data-p="investor"><span class="pav" style="--c:#1F4E9E"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="pnm">Investor</span></button></li><li><button type="button" class="prof" data-p="partner"><span class="pav" style="--c:#E21221"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12l3 3 6-6"/><path d="M2 12l5-5 4 1 2-2 4 1 5 5-8 8z"/></svg></span><span class="pnm">Partner</span></button></li><li><button type="button" class="prof" data-p="client"><span class="pav" style="--c:#0F7A5A"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span class="pnm">Client</span></button></li><li><button type="button" class="prof" data-p="curious"><span class="pav" style="--c:#C99A2E"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/></svg></span><span class="pnm">Just curious</span></button></li></ul>
 <button type="button" class="skip" id="skip">Skip</button>
 <p class="gnote">Pick one and the page shows you the most useful way to get in touch.</p>
+</div>
 </div>
 
 <header class="nav" id="nav">
@@ -452,9 +470,18 @@ const setProfile = k => { const p = PROF[k] || PROF.partner; me.style.setPropert
 const closeGate = k => { if (k) { setProfile(k); try { sessionStorage.setItem('bprof', k); } catch (e) {} } gate.classList.add('gone'); gate.setAttribute('aria-hidden', 'true'); document.getElementById('top').scrollIntoView({ behavior: 'auto' }); scheduleCover(); };
 let saved = null; try { saved = sessionStorage.getItem('bprof'); } catch (e) {}
 if (saved) { setProfile(saved); gate.classList.add('gone'); gate.setAttribute('aria-hidden', 'true'); } else setProfile('partner');
+const gtrack = document.getElementById('gtrack'), gdots = [...document.querySelectorAll('#gdots i')], gimgs = [...gtrack.querySelectorAll('img')];
+let gi = 0, gtimer = null;
+const loadImg = i => { const im = gimgs[i % gimgs.length]; if (im && im.dataset.src) { im.src = im.dataset.src; im.removeAttribute('data-src'); } };
+const gvis = () => Math.max(1, Math.round(gtrack.clientWidth / (gimgs[0].getBoundingClientRect().width || gtrack.clientWidth)));
+const gshow = i => { const v = gvis(), max = gimgs.length - v; gi = i > max ? 0 : i; for (let k = 0; k <= v; k++) loadImg(gi + k); gtrack.style.transform = 'translateX(' + (-100 / v * gi) + '%)'; gdots.forEach((d, j) => d.classList.toggle('on', j === gi)); gdots.forEach((d, j) => d.hidden = j > max); };
+const gstart = () => { gshow(gi); if (reduce || gtimer) return; gtimer = setInterval(() => gshow(gi + 1), 3500); };
+const gstop = () => { clearInterval(gtimer); gtimer = null; };
+if (!gate.classList.contains('gone')) gstart();
+gate.addEventListener('transitionend', () => { if (gate.classList.contains('gone')) gstop(); });
 gate.querySelectorAll('.prof').forEach(b => b.addEventListener('click', () => closeGate(b.dataset.p)));
 document.getElementById('skip').addEventListener('click', () => closeGate(null));
-me.addEventListener('click', () => { gate.classList.remove('gone'); gate.removeAttribute('aria-hidden'); gate.querySelector('.prof').focus(); scheduleCover(); });
+me.addEventListener('click', () => { gstart(); gate.classList.remove('gone'); gate.removeAttribute('aria-hidden'); gate.querySelector('.prof').focus(); scheduleCover(); });
 // ---- cover slideshow ----
 const hero = document.getElementById('top');
 let [cover, nextCover] = hero.querySelectorAll('.shot');
