@@ -178,7 +178,8 @@ main{position:relative;z-index:2;margin-top:-56px}
 .pv-ring::after{box-shadow:inset 0 0 0 1px rgba(167,139,250,.35)!important}
 .poster .psym{position:absolute;z-index:2;top:10px;left:10px;width:34px;height:auto;filter:drop-shadow(0 0 6px rgba(167,139,250,.6))}
 .pv-ring .crpic{inset:7% 6% 30%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2%}
-.crsym{width:78%;height:auto;filter:drop-shadow(0 0 10px rgba(255,255,255,.35)) drop-shadow(0 0 22px rgba(139,92,246,.45))}
+.crsym{width:96%;height:auto;filter:drop-shadow(0 0 10px rgba(255,255,255,.35)) drop-shadow(0 0 22px rgba(139,92,246,.45))}
+.crwm{position:absolute;z-index:0;left:50%;top:44%;width:128%;max-width:none;transform:translate(-50%,-50%) rotate(-12deg);opacity:.32;filter:grayscale(.3) blur(.5px);pointer-events:none}
 .crring{width:56%;height:auto;margin-top:-6%;filter:drop-shadow(0 12px 16px rgba(0,0,0,.7)) drop-shadow(0 0 18px rgba(139,92,246,.35))}
 .pv-ring .pic{inset:12% 14% 42%}.pv-ring .pimg{width:84%;filter:drop-shadow(0 14px 18px rgba(0,0,0,.7)) drop-shadow(0 0 22px rgba(139,92,246,.35))}
 .pv-ring em{color:#d8ccff}
@@ -196,7 +197,7 @@ main{position:relative;z-index:2;margin-top:-56px}
 #story .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,0) 25%,rgba(0,0,0,0) 45%,rgba(0,0,0,.88));pointer-events:none}
 #story .thumb img{opacity:1;object-position:50% 25%}
 #story .ep-d .thumb{background:radial-gradient(circle at 50% 42%,rgba(139,92,246,.45),transparent 55%),linear-gradient(165deg,#1d1233,#07050b)}
-#story .ep-d img{object-fit:contain;left:0;right:0;width:100%;top:-8%}
+#story .ep-d img{object-fit:contain;left:20%;right:20%;width:60%;top:14%;height:46%}
 #story .thumb .yr{z-index:2;top:10px;right:10px;left:auto;bottom:auto;font:700 11px/1 Inter,sans-serif;letter-spacing:.1em;background:rgba(0,0,0,.55);padding:4px 6px;border-radius:3px;text-shadow:none}
 #story .thumb .eno{z-index:2}
 #story .pt{position:absolute;z-index:2;left:10px;right:10px;bottom:12px;font-size:clamp(26px,2.2vw,34px);line-height:.92;color:#fff;text-align:center;text-shadow:0 3px 14px rgba(0,0,0,.7);text-wrap:balance}
@@ -223,6 +224,33 @@ main{position:relative;z-index:2;margin-top:-56px}
 .hqi{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;transition:transform .2s}
 .hqi:hover{transform:scale(1.08)}.hqi svg{width:24px;height:24px}
 @media(max-width:700px){.hq{width:100%;justify-content:center;margin:4px 0 0}.hqi{width:44px;height:44px}}
+/* episode infographics */
+.ig{margin-top:10px}
+.iglead{font-size:17px!important;color:#fff!important;margin:6px 0 0!important}
+.igstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.igstats div{background:#232323;border-radius:10px;padding:14px 12px;border-top:3px solid var(--red)}
+.igstats b{display:block;font:400 clamp(30px,4vw,44px)/1 "Bebas Neue",Impact,sans-serif;color:#fff}
+.igstats span{display:block;margin-top:6px;font-size:12.5px;color:var(--mut);line-height:1.3}
+.igh{margin:22px 0 10px;font:800 12px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.igi{width:40px;height:40px;border-radius:10px;background:rgba(226,18,33,.14);color:#ff5a66;display:grid;place-items:center;flex:none}
+.igi svg{width:22px;height:22px}
+.igflow{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px}
+.igflow li{position:relative;background:#1f1f1f;border:1px solid #2c2c2c;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.igflow b{font-size:15px}.igflow li>span:not(.igi){font-size:13px;color:var(--mut);line-height:1.35}
+.igar{position:absolute;right:-13px;top:50%;width:12px;height:12px;margin-top:-6px;border-top:2px solid #ff5a66;border-right:2px solid #ff5a66;transform:rotate(45deg);z-index:1}
+.igtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.igtiles div{display:flex;align-items:center;gap:10px;background:#1f1f1f;border-radius:10px;padding:10px 12px}
+.igtiles b{font-size:14px;font-weight:600}
+.igchips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.igchips li{padding:7px 12px;border-radius:999px;background:#232323;border:1px solid #333;font-size:13.5px}
+.ighub{display:flex;flex-direction:column;align-items:center;gap:14px}
+.ighc{display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:14px;background:linear-gradient(160deg,#3a2a00,#1a1300);border:1px solid #6b5200}
+.ighc .igi{background:rgba(255,196,0,.18);color:#FFC400}.ighc b{font-size:17px}
+.ighn{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;padding-top:14px;border-top:2px dashed #444}
+.ighn div{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:#1f1f1f;border-radius:10px;padding:12px 6px}
+.ighn b{font-size:13px}
+.mhead:has(+ .mbody .ig){min-height:170px}
+@media(max-width:600px){.igflow{grid-auto-flow:row;grid-auto-columns:auto}.igar{right:auto;left:50%;top:auto;bottom:-12px;margin:0 0 0 -6px;transform:rotate(135deg)}.igstats span{font-size:11.5px}.igstats div{padding:12px 8px}}
 /* reel */
 .reelsec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center;margin:clamp(14px,2vw,30px) max(4vw,16px) clamp(28px,4vw,56px)}
 .reel{position:relative;width:clamp(260px,24vw,340px);aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08)}
@@ -504,7 +532,7 @@ main{position:relative;z-index:2;margin-top:-56px}
 
 <main>
 <section class="row" id="story"><h2 class="rh">The story <small>5 episodes</small></h2><div class="railw"><ul class="rail"><li><button type="button" class="ep ep-a" data-m="e1"><span class="thumb"><img src="img/p/garden.webp" alt="" loading="lazy"><b class="yr">2015</b><span class="eno">E1</span><span class="pt disp">Offer Zone 360</span></span><span class="et"><b>Offer Zone 360</b><span>His first venture, started in college: branded surplus menswear, sold online.</span></span></button></li><li><button type="button" class="ep ep-b" data-m="e2"><span class="thumb"><img src="img/p/floral-side.webp" alt="" loading="lazy"><b class="yr">2019–23</b><span class="eno">E2</span><span class="pt disp">Four roles, on purpose</span></span><span class="et"><b>Four roles, on purpose</b><span>UI/UX designer, full-stack developer, digital marketer, business analyst.</span></span></button></li><li><button type="button" class="ep ep-c" data-m="e3"><span class="thumb"><img src="img/p/fair-steps.webp" alt="" loading="lazy"><b class="yr">8+ trips</b><span class="eno">E3</span><span class="pt disp">Field research</span></span><span class="et"><b>Field research</b><span>Solo trips to China's Canton Fair, the Gulf and Southeast Asia.</span></span></button></li><li><button type="button" class="ep ep-d" data-m="e4"><span class="thumb"><img src="img/ring.webp" alt="" loading="lazy"><b class="yr">2024</b><span class="eno">E4</span><span class="pt disp">Founded CossmicRings</span></span><span class="et"><b>Founded CossmicRings</b><span>CossmicRings Solution Pvt. Ltd. starts in Madurai.</span></span></button></li><li><button type="button" class="ep ep-e" data-m="e5"><span class="thumb"><img src="img/p/street.webp" alt="" loading="lazy"><b class="yr">Today</b><span class="eno">E5</span><span class="pt disp">Building what India needs next</span></span><span class="et"><b>Building what India needs next</b><span>Four ventures, three brands and an AI that powers them.</span></span></button></li></ul></div></section>
-<section class="row" id="ventures"><h2 class="rh">Top 4 ventures</h2><div class="railw"><ul class="rail"><li><button type="button" class="top" data-m="v1"><span class="bign" aria-hidden="true">1</span><span class="poster pv-ring"><span class="pic crpic"><img src="logos/brands/cossmicrings-symbol.png" alt="" class="crsym" loading="lazy"><img src="img/ring.webp" alt="" class="crring" loading="lazy"></span><b><img src="logos/brands/cossmicrings-wordmark-white.png" alt="CossmicRings" class="pword" loading="lazy"></b><em>One ring. Pay, share, stay safe.</em></span></button></li><li><button type="button" class="top" data-m="v2"><span class="bign" aria-hidden="true">2</span><span class="poster pv-jeffy"><span class="pic"><img src="img/jeffy-poster.webp" alt="" class="pjeffy" loading="lazy"></span><b class="vh">Jeffy AI</b><em>The AI behind every product.</em></span></button></li><li><button type="button" class="top" data-m="v3"><span class="bign" aria-hidden="true">3</span><span class="poster pv-up"><span class="pic"><span class="plate"><img src="logos/brands/upbrando.png" alt="Upbrando" class="plogo" loading="lazy"></span></span><b>AgentOS</b><em>A creative agency run by AI agents.</em></span></button></li><li><button type="button" class="top" data-m="v4"><span class="bign" aria-hidden="true">4</span><span class="poster pv-planet"><span class="soon">Coming soon</span><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/></svg></span><b>PLANeT</b><em>Plant the planet.</em></span></button></li></ul></div></section>
+<section class="row" id="ventures"><h2 class="rh">Top 4 ventures</h2><div class="railw"><ul class="rail"><li><button type="button" class="top" data-m="v1"><span class="bign" aria-hidden="true">1</span><span class="poster pv-ring"><img src="img/ring.webp" alt="" class="crwm" loading="lazy"><span class="pic crpic"><img src="logos/brands/cossmicrings-symbol.png" alt="" class="crsym" loading="lazy"></span><b><img src="logos/brands/cossmicrings-wordmark-white.png" alt="CossmicRings" class="pword" loading="lazy"></b><em>One ring. Pay, share, stay safe.</em></span></button></li><li><button type="button" class="top" data-m="v2"><span class="bign" aria-hidden="true">2</span><span class="poster pv-jeffy"><span class="pic"><img src="img/jeffy-poster.webp" alt="" class="pjeffy" loading="lazy"></span><b class="vh">Jeffy AI</b><em>The AI behind every product.</em></span></button></li><li><button type="button" class="top" data-m="v3"><span class="bign" aria-hidden="true">3</span><span class="poster pv-up"><span class="pic"><span class="plate"><img src="logos/brands/upbrando.png" alt="Upbrando" class="plogo" loading="lazy"></span></span><b>AgentOS</b><em>A creative agency run by AI agents.</em></span></button></li><li><button type="button" class="top" data-m="v4"><span class="bign" aria-hidden="true">4</span><span class="poster pv-planet"><span class="soon">Coming soon</span><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/></svg></span><b>PLANeT</b><em>Plant the planet.</em></span></button></li></ul></div></section>
 <section class="reelsec" id="interview">
 <div class="reelwrap"><div class="reel" id="reel">
 <video id="rv" muted playsinline loop preload="metadata" poster="img/interview-poster-30.jpg"><source src="video/interview-25s.mp4" type="video/mp4"></video>
@@ -690,7 +718,7 @@ const M = {
   e1: { t: 'Offer Zone 360', g: 'linear-gradient(135deg,#3b1d0d,#c7741f)', m: ['Episode 1', '2015'], p: ['While still in college, Benadic launched Offer Zone 360, an online store selling branded surplus menswear at fair prices.', 'It was small, but it taught him what no classroom did: how customers decide, how markets move, and how much timing matters.'] },
   e2: { t: 'Four roles, on purpose', g: 'linear-gradient(135deg,#0d1b3b,#2f6fd1)', m: ['Episode 2', '2019 to 2023'], p: ['After a B.E. in Electronics and Communication, he freelanced through every layer of a digital business, one role at a time.'], l: [['UI/UX designer', 'How people see and use a product'], ['Full-stack developer', 'How it is built and shipped'], ['Digital marketer', 'How it finds its customers'], ['Business analyst', 'How the numbers hold together']] },
   e3: { t: 'Field research', g: '#2a0e10', img: 'img/p/fair-steps.webp', m: ['Episode 3', '8+ trips'], p: ['Travelling alone, he has been to China\'s Canton Fair in Guangzhou more than eight times, and across the Gulf and Southeast Asia in between.', 'What he saw there felt 30 to 50 years ahead of what most developing markets were using. That gap became the mission.'], l: [['Countries', 'China, UAE (Dubai, Sharjah), Singapore, Malaysia, Thailand, Sri Lanka, Bahrain']] },
-  e4: { t: 'Founded CossmicRings', g: 'radial-gradient(circle at 75% 45%,#fff,#bbb 20%,#3a0d10 55%,#1a0708)', img: 'img/ring.webp', m: ['Episode 4', '2024'], p: ['In 2024 he founded CossmicRings Solution Pvt. Ltd. in Madurai: bootstrapped, built in-house, across NFC, AI and farm tech.'] },
+  e4: { t: 'Founded CossmicRings', g: 'radial-gradient(circle at 78% 50%,rgba(139,92,246,.45),transparent 45%),linear-gradient(160deg,#1d1233,#0d0a16)', img: 'logos/brands/cossmicrings-symbol.png', m: ['Episode 4', '2024'], p: ['In 2024 he founded CossmicRings Solution Pvt. Ltd. in Madurai: bootstrapped, built in-house, across NFC, AI and farm tech.'] },
   e5: { t: 'Building what India needs next', g: 'linear-gradient(135deg,#071f17,#1fa37c)', m: ['Episode 5', 'Today'], p: ['Four ventures, three brands and one AI working across them, from a small team in Madurai.'], l: [['CossmicRings', 'The NFC ring'], ['Jeffy AI', 'The AI behind every product'], ['Upbrando AgentOS', 'An AI-run creative agency'], ['PLANeT', 'Farm tech. Plant the planet.']] },
   v1: { t: 'CossmicRings', g: 'radial-gradient(circle at 78% 45%,rgba(225,215,255,.6),transparent 35%),linear-gradient(160deg,#3a0d14,#12060a)', img: 'logos/brands/cossmicrings-symbol.png', m: ['Flagship', 'Since 2024', 'NFC'], p: ['One NFC ring with three products inside it. Designed around RBI contactless rules, Aadhaar eKYC and the DPDP Act.'], l: [['RingPay', 'Tap-to-pay with tokenised RuPay'], ['One Link', 'Professional and personal profiles, shared with a tap'], ['Health & SOS', 'ABHA health card with emergency masking']] },
   v2: { t: 'Jeffy AI', g: 'radial-gradient(circle at 80% 45%,rgba(255,190,40,.35),transparent 40%),#050505', img: 'logos/brands/jeffy-icon.png', m: ['Standalone AI'], p: ['An AI assistant that works across all the other products. You can try it now: tap the red Jeffy button in the corner.'] },
@@ -700,6 +728,62 @@ const M = {
 };
 const GAL = { g1:{t:"Canton Fair, Guangzhou",d:"In a veshti at the main gate",src:'img/p/fair-veshti.webp'},g2:{t:"Canton Fair, Guangzhou",d:"Buyer badge on",src:'img/p/fair-lobby.webp'},g3:{t:"On the fair floor",d:"Looking at how others build",src:'img/p/booth-bike.webp'},g4:{t:"Chongqing",d:"On the Qiansimen bridge",src:'img/p/bridge.webp'},g5:{t:"Making friends",d:"People he met along the way",src:'img/p/friends.webp'},g6:{t:"Canton Fair, Guangzhou",d:"Between hall visits",src:'img/p/fair-flowers.webp'},g7:{t:"City lights",d:"A night out after the fair",src:'img/p/night-city.webp'},g8:{t:"On the fair floor",d:"Checking the details",src:'img/p/booth-close.webp'},g9:{t:"Between meetings",d:"A slow walk outside",src:'img/p/fountain.webp'},g10:{t:"On the road",d:"Street-side, mid-trip",src:'img/p/square.webp'},g11:{t:"Festive lights",d:"Dressed for the season",src:'img/p/festive.webp'},g12:{t:"Evening walk",d:"A quiet stop on the way",src:'img/p/evening-walk.webp'} };
 Object.entries(GAL).forEach(([k, g]) => { M[k] = { t: g.t, photo: g.src, m: [g.t], p: [g.d] }; });
+
+// ---- episode infographics ----
+const IC = {
+  cart:'<path d="M3 4h2l2.4 11h11l2-8H7"/><circle cx="10" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
+  tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+  wave:'<path d="M3 17l5-6 4 4 7-9"/><path d="M15 6h4v4"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/>',
+  code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+  mega:'<path d="M3 10v4h4l7 4V6L7 10z"/><path d="M18 9a4 4 0 0 1 0 6"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  swap:'<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
+  home:'<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>',
+  ring:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="4"/>',
+  bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  leaf:'<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/>',
+  agents:'<circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M11 7.2 6.2 15.8M13 7.2l4.8 8.6M7.4 18h9.2"/>',
+  spark:'<path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/>',
+  tool:'<path d="M14 6a4 4 0 0 0-5 5L3 17l4 4 6-6a4 4 0 0 0 5-5l-3 3-3-3z"/>'
+};
+const ico = k => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[k] + '</svg>';
+const IG = {
+  e1: { lead: 'His first business, started while still in college.',
+    stats: [['2015', 'Year started'], ['College', 'Built while studying'], ['Online', 'Where it sold']],
+    flowT: 'How it worked', flow: [['tag', 'Source', 'Branded surplus menswear'], ['cart', 'Price fairly', 'Brand quality, lower price'], ['globe', 'Sell online', 'Straight to customers']],
+    tilesT: 'What it taught him', tiles: [['user', 'How customers decide'], ['wave', 'How markets move'], ['clock', 'Why timing matters']] },
+  e2: { lead: 'Four freelance roles, chosen on purpose to learn every layer of a digital business.',
+    stats: [['4', 'Roles'], ['2019–23', 'Years'], ['1', 'Goal: see the whole business']],
+    flowT: 'The four layers', flow: [['pen', 'Design', 'UI/UX designer'], ['code', 'Build', 'Full-stack developer'], ['mega', 'Market', 'Digital marketer'], ['chart', 'Measure', 'Business analyst']],
+    tilesT: 'Why it matters', tiles: [['eye', 'How people use a product'], ['tool', 'How it is built and shipped'], ['wave', 'How it finds customers'], ['chart', 'How the numbers hold']] },
+  e3: { lead: 'Travelling alone to see what the rest of the world is already building.',
+    stats: [['8+', 'Canton Fair trips'], ['7', 'Countries'], ['30–50', 'Years of tech gap he saw']],
+    flowT: 'The method', flow: [['eye', 'See', 'Walk the fair floors'], ['swap', 'Compare', 'Against what India uses'], ['home', 'Bring home', 'Build it for India']],
+    chipsT: 'Where he went', chips: ['China · Guangzhou', 'UAE · Dubai, Sharjah', 'Bahrain', 'Sri Lanka', 'Thailand', 'Malaysia', 'Singapore'] },
+  e4: { lead: 'The gap became a company: CossmicRings Solution Pvt. Ltd.',
+    stats: [['2024', 'Founded'], ['Madurai', 'Headquarters'], ['3', 'Brands']],
+    flowT: 'The brands', flow: [['ring', 'CossmicRings', 'NFC ring: pay, share, stay safe'], ['agents', 'Upbrando', 'AI-run creative agency'], ['leaf', 'PLANeT', 'Farm tech · coming soon']],
+    tilesT: 'How it is built', tiles: [['bolt', 'Bootstrapped'], ['tool', 'Built in-house'], ['spark', 'AI at the core']] },
+  e5: { lead: 'One AI connecting every product he builds.',
+    stats: [['4', 'Ventures'], ['3', 'Brands'], ['1', 'AI across them']],
+    hub: { c: ['spark', 'Jeffy AI'], n: [['ring', 'CossmicRings'], ['agents', 'Upbrando AgentOS'], ['leaf', 'PLANeT']] },
+    tilesT: 'The mission', tiles: [['globe', 'Close the technology gap'], ['home', 'Built in India, for India']] }
+};
+const renderIG = g => {
+  const w = el('div', 'ig');
+  w.innerHTML = '<p class="iglead">' + g.lead + '</p>' +
+    '<div class="igstats">' + g.stats.map(([n, l]) => '<div><b>' + n + '</b><span>' + l + '</span></div>').join('') + '</div>' +
+    (g.flow ? '<h3 class="igh">' + g.flowT + '</h3><ol class="igflow">' + g.flow.map(([i, t, d], k) => '<li><span class="igi">' + ico(i) + '</span><b>' + t + '</b><span>' + d + '</span>' + (k < g.flow.length - 1 ? '<i class="igar" aria-hidden="true"></i>' : '') + '</li>').join('') + '</ol>' : '') +
+    (g.hub ? '<h3 class="igh">How it connects</h3><div class="ighub"><div class="ighc"><span class="igi">' + ico(g.hub.c[0]) + '</span><b>' + g.hub.c[1] + '</b></div><div class="ighn">' + g.hub.n.map(([i, t]) => '<div><span class="igi">' + ico(i) + '</span><b>' + t + '</b></div>').join('') + '</div></div>' : '') +
+    (g.chips ? '<h3 class="igh">' + g.chipsT + '</h3><ul class="igchips">' + g.chips.map(c => '<li>' + c + '</li>').join('') + '</ul>' : '') +
+    (g.tiles ? '<h3 class="igh">' + g.tilesT + '</h3><div class="igtiles">' + g.tiles.map(([i, t]) => '<div><span class="igi">' + ico(i) + '</span><b>' + t + '</b></div>').join('') + '</div>' : '');
+  return w;
+};
 const modal = document.getElementById('modal'), mhead = document.getElementById('mhead'), mbody = document.getElementById('mbody'), mtitle = document.getElementById('mtitle');
 let lastF = null;
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -709,8 +793,8 @@ const openM = k => { const d = M[k]; if (!d) return; lastF = document.activeElem
   if (d.img || d.photo) { const im = new Image(); im.src = d.photo || d.img; im.alt = d.photo ? d.t + ': ' + d.p[0] : ''; mhead.prepend(im); }
   mtitle.textContent = d.t; mbody.textContent = '';
   const meta = el('div', 'meta'); d.m.forEach((x, i) => meta.appendChild(el('span', i === 0 ? 'new' : '', x))); mbody.appendChild(meta);
-  d.p.forEach(x => mbody.appendChild(el('p', '', x)));
-  if (d.l) { const g = el('div', 'mlist'); d.l.forEach(([a, b]) => { const c = el('div'); c.appendChild(el('b', '', a)); c.appendChild(el('span', '', b)); g.appendChild(c); }); mbody.appendChild(g); }
+  if (IG[k]) mbody.appendChild(renderIG(IG[k])); else d.p.forEach(x => mbody.appendChild(el('p', '', x)));
+  if (d.l && !IG[k]) { const g = el('div', 'mlist'); d.l.forEach(([a, b]) => { const c = el('div'); c.appendChild(el('b', '', a)); c.appendChild(el('span', '', b)); g.appendChild(c); }); mbody.appendChild(g); }
   const cta = el('a', 'btn r mcta', document.getElementById('navcta').dataset.full || document.getElementById('navcta').textContent); cta.href = document.getElementById('navcta').href; mbody.appendChild(cta);
   modal.classList.add('open'); document.body.style.overflow = 'hidden'; document.getElementById('mx').focus(); };
 const closeM = () => { modal.classList.remove('open'); document.body.style.overflow = ''; if (lastF) lastF.focus(); };
