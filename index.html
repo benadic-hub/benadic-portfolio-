@@ -251,6 +251,29 @@ main{position:relative;z-index:2;margin-top:-56px}
 .ighn b{font-size:13px}
 .mhead:has(+ .mbody .ig){min-height:170px}
 @media(max-width:600px){.igflow{grid-auto-flow:row;grid-auto-columns:auto}.igar{right:auto;left:50%;top:auto;bottom:-12px;margin:0 0 0 -6px;transform:rotate(135deg)}.igstats span{font-size:11.5px}.igstats div{padding:12px 8px}}
+/* story slides */
+.sv{position:fixed;inset:0;z-index:960;background:#000;display:flex;align-items:center;justify-content:center}
+.sv[hidden]{display:none}
+.svimg{position:absolute;inset:0;margin:auto;width:min(100vw,calc(100vh * 9 / 16));height:100%;background:#111 center/cover no-repeat;transition:background-image .3s}
+.svimg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 48%,rgba(0,0,0,.9))}
+.svimg.ring{background:url(img/ring.webp) center 38%/62% no-repeat,radial-gradient(circle at 50% 38%,rgba(139,92,246,.5),transparent 50%),linear-gradient(165deg,#1d1233,#07050b)}
+.svbars,.svtop,.svtxt{position:absolute;z-index:3;left:50%;transform:translateX(-50%);width:min(100vw,calc(100vh * 9 / 16));padding:0 14px}
+.svbars{top:10px;display:flex;gap:4px}
+.svbars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.svbars i b{display:block;height:100%;width:0;background:#fff}
+.svbars i.done b{width:100%}
+.svtop{top:22px;display:flex;align-items:center;justify-content:space-between}
+.svep{font:800 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.svep b{background:var(--red);padding:2px 6px;border-radius:3px;margin-right:8px}
+.svx{width:40px;height:40px;border:0;background:none;cursor:pointer;display:grid;place-items:center}.svx svg{width:26px;height:26px}
+.svtxt{bottom:max(40px,env(safe-area-inset-bottom));text-align:left}
+.svtxt h2{margin:0;font-size:clamp(52px,8vh,76px);line-height:.92;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.5)}
+.svtxt p{margin:12px 0 0;font:500 18px/1.4 Inter,sans-serif;color:#f0f0f0;max-width:22em}
+.svtxt h2,.svtxt p{animation:svin .5s ease both}.svtxt p{animation-delay:.08s}
+@keyframes svin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.svnav{position:absolute;z-index:2;top:80px;bottom:0;width:50%;border:0;background:none;cursor:pointer}
+.svnav.prev{left:0;width:35%}.svnav.next{right:0;width:65%}
+@media(prefers-reduced-motion:reduce){.svtxt h2,.svtxt p{animation:none}}
 /* reel */
 .reelsec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center;margin:clamp(14px,2vw,30px) max(4vw,16px) clamp(28px,4vw,56px)}
 .reel{position:relative;width:clamp(260px,24vw,340px);aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08)}
@@ -575,6 +598,7 @@ main{position:relative;z-index:2;margin-top:-56px}
 </footer>
 
 <div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-label="Canton Fair interview"><button type="button" class="mx" id="vx" aria-label="Close video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><video id="vid" controls playsinline preload="none" poster="img/interview-poster-30.jpg"><source src="video/interview-25s.mp4" type="video/mp4"></video></div>
+<div class="sv" id="sv" role="dialog" aria-modal="true" aria-label="Story" hidden><div class="svbars" id="svbars"></div><div class="svtop"><span class="svep" id="svep"></span><button type="button" class="svx" id="svx" aria-label="Close story"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="svimg" id="svimg"></div><div class="svtxt"><h2 class="disp" id="svh"></h2><p id="svp"></p></div><button type="button" class="svnav prev" id="svprev" aria-label="Previous"></button><button type="button" class="svnav next" id="svnext" aria-label="Next"></button></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="mbox"><button type="button" class="mx" id="mx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="mhead" id="mhead"><h2 class="disp" id="mtitle"></h2></div><div class="mbody" id="mbody"></div></div></div>
 
 <div id="jeffy">
@@ -697,6 +721,37 @@ document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', (
 // ---- reel subtitles ----
 { const subs = [...document.querySelectorAll('.rsub p')]; let si = 0;
   if (!reduce && subs.length > 1) setInterval(() => { subs[si].classList.remove('on'); si = (si + 1) % subs.length; subs[si].classList.add('on'); }, 2600); }
+// ---- story slides ----
+{
+const SV = {"e1": {"t": "Offer Zone 360", "s": [{"img": "img/p/garden.webp", "h": "2015", "p": "His first business, started while still in college."}, {"img": "img/p/floral-front.webp", "h": "Branded menswear", "p": "Surplus stock from big brands, sold online at fair prices."}, {"img": "img/p/fountain.webp", "h": "The lesson", "p": "How customers decide, how markets move, and why timing matters."}]}, "e2": {"t": "Four roles, on purpose", "s": [{"img": "img/p/floral-side.webp", "h": "2019 – 2023", "p": "Four freelance roles, chosen on purpose."}, {"img": "img/p/night-city.webp", "h": "Design · Build", "p": "UI/UX designer and full-stack developer."}, {"img": "img/p/evening-walk.webp", "h": "Market · Measure", "p": "Digital marketer and business analyst."}, {"img": "img/p/booth-close.webp", "h": "The result", "p": "He learned every layer of a digital business."}]}, "e3": {"t": "Field research", "s": [{"img": "img/p/fair-steps.webp", "h": "8+ trips", "p": "Solo, to China’s Canton Fair in Guangzhou."}, {"img": "img/p/fair-veshti.webp", "h": "7 countries", "p": "China, UAE, Bahrain, Sri Lanka, Thailand, Malaysia, Singapore."}, {"img": "img/p/booth-bike.webp", "h": "What he saw", "p": "Technology 30 to 50 years ahead of what most developing markets use."}, {"img": "img/p/bridge.webp", "h": "The mission", "p": "Close that gap, and build it for India."}]}, "e4": {"t": "Founded CossmicRings", "s": [{"img": "img/p/fair-lobby.webp", "h": "2024", "p": "CossmicRings Solution Pvt. Ltd. is born in Madurai."}, {"img": null, "h": "Bootstrapped", "p": "Built in-house, with AI at the core."}, {"img": "img/p/booth-close.webp", "h": "3 brands", "p": "CossmicRings, Upbrando and PLANeT."}]}, "e5": {"t": "Building what India needs next", "s": [{"img": "img/p/street.webp", "h": "Today", "p": "Four ventures, three brands, one AI."}, {"img": "img/p/square.webp", "h": "Jeffy AI", "p": "The AI that connects every product he builds."}, {"img": "img/p/festive.webp", "h": "Next", "p": "Building the technology India needs next."}]}};
+const sv = document.getElementById('sv'), bars = document.getElementById('svbars'), img = document.getElementById('svimg'), h = document.getElementById('svh'), pp = document.getElementById('svp'), ep = document.getElementById('svep');
+const order = ['e1','e2','e3','e4','e5']; let cur = null, idx = 0, t0 = 0, raf = 0, paused = false, last = null; const DUR = 4800;
+const paint = () => { const d = SV[cur], sl = d.s[idx];
+  bars.innerHTML = d.s.map((_, i) => '<i class="' + (i < idx ? 'done' : '') + '"><b></b></i>').join('');
+  img.className = 'svimg' + (sl.img ? '' : ' ring'); img.style.backgroundImage = sl.img ? 'url(' + sl.img + ')' : '';
+  ep.innerHTML = '<b>E' + (order.indexOf(cur) + 1) + '</b>' + d.t;
+  h.textContent = sl.h; pp.textContent = sl.p; h.style.animation = pp.style.animation = 'none'; void h.offsetWidth; h.style.animation = pp.style.animation = '';
+  const nx = d.s[idx + 1]; if (nx && nx.img) new Image().src = nx.img;
+  t0 = performance.now(); };
+const tick = now => { if (!cur) return; const bar = bars.children[idx] && bars.children[idx].firstChild;
+  if (paused) { t0 = now - (bar ? parseFloat(bar.style.width || 0) / 100 * DUR : 0); }
+  else { const f = Math.min(1, (now - t0) / DUR); if (bar) bar.style.width = f * 100 + '%'; if (f >= 1 && !reduce) return go(1); }
+  raf = requestAnimationFrame(tick); };
+const go = dir => { cancelAnimationFrame(raf); const d = SV[cur]; idx += dir;
+  if (idx >= d.s.length) { const n = order[order.indexOf(cur) + 1]; if (!n) return closeS(); cur = n; idx = 0; }
+  if (idx < 0) { const p = order[order.indexOf(cur) - 1]; if (p) { cur = p; idx = SV[p].s.length - 1; } else idx = 0; }
+  paint(); raf = requestAnimationFrame(tick); };
+const openS = k => { last = document.activeElement; cur = k; idx = 0; sv.hidden = false; document.body.style.overflow = 'hidden'; paint(); raf = requestAnimationFrame(tick); document.getElementById('svx').focus(); };
+const closeS = () => { cancelAnimationFrame(raf); cur = null; sv.hidden = true; document.body.style.overflow = ''; if (last) last.focus(); };
+document.querySelectorAll('#story [data-m]').forEach(b => b.addEventListener('click', e => { e.stopImmediatePropagation(); openS(b.dataset.m); }, true));
+document.getElementById('svx').addEventListener('click', closeS);
+document.getElementById('svnext').addEventListener('click', () => go(1));
+document.getElementById('svprev').addEventListener('click', () => go(-1));
+['pointerdown'].forEach(ev => sv.addEventListener(ev, () => paused = true)); ['pointerup','pointercancel','pointerleave'].forEach(ev => sv.addEventListener(ev, () => paused = false));
+let sx = null; sv.addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive: true });
+sv.addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 60) { e.preventDefault(); go(dx < 0 ? 1 : -1); } });
+addEventListener('keydown', e => { if (!cur) return; if (e.key === 'Escape') closeS(); if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+}
 // ---- route map ----
 {
 const rmap = document.querySelector('.rmap'), rin = document.getElementById('rmapin');
